@@ -1,6 +1,6 @@
-# Termos de Serviço — Not Found
+# Termos de Serviço — Not Found Store
 
-Página estática dos Termos de Serviço da loja **Not Found**, publicada via GitHub Pages.
+Página estática dos Termos de Serviço da loja **Not Found Store**, publicada via GitHub Pages.
 
 - `index.html` — página completa e autocontida (CSS + JS inline), com seletor de idiomas em dropdown e bandeiras.
 - `assets/` — marca (N metálico, logo e ícone) e bandeiras em `assets/flags/`.
