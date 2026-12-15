@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Termos de Serviço — NOT FOUND / NTFD</title>
-  <meta name="description" content="Termos de Serviço da loja NOT FOUND (NTFD): dependências obrigatórias, requisitos de hardware, Windows modificado e política de reembolso.">
+  <title>Termos de Serviço — Not Found</title>
+  <meta name="description" content="Termos de Serviço da loja Not Found: dependências obrigatórias, requisitos de hardware, Windows modificado e política de reembolso.">
   <link rel="icon" type="image/png" href="assets/n-mark.png">
   <style>
     :root {
@@ -41,9 +41,8 @@
     }
     a { color: #fff; text-decoration-color: #5a5a68; text-underline-offset: 3px; }
     a:hover { text-decoration-color: #fff; }
-    .lang-en { display: none; }
-    html[data-lang="en"] .lang-en { display: revert; }
-    html[data-lang="en"] .lang-pt { display: none; }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
 
     .site-header {
       position: sticky; top: 0; z-index: 30;
@@ -162,7 +161,7 @@
       border: 1px solid #3b3b46;
       background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
     }
-    .final b { display: block; font-size: 14px; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 6px; }
+    .final > b { display: block; font-size: 14px; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 6px; }
     .final p { margin: 0; color: #c9c9d3; font-size: 14.5px; }
 
     footer {
@@ -189,9 +188,46 @@
       section.clause { border-color: #ccc; background: #fff; break-inside: avoid; }
       section.clause p, section.clause ul, section.clause li, .warn-box, .final p { color: #111; }
       h1 { color: #000; -webkit-text-fill-color: #000; }
-      .lang-pt, .lang-en { display: none !important; }
-      html[data-lang="pt"] .lang-pt { display: revert !important; }
-      html[data-lang="en"] .lang-en { display: revert !important; }
+      .lang-block { display: none !important; }
+      .lang-block.active { display: revert !important; }
+    }
+  
+    .final p b { display: inline; color: #fff; }
+
+    /* Language dropdown */
+    .lang-select { position: relative; flex: 0 0 auto; }
+    .lang-toggle {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px;
+      background: #101013; color: #fff; font: inherit; font-weight: 600; font-size: 13px;
+      cursor: pointer; white-space: nowrap; transition: border-color .18s ease, background .18s ease;
+    }
+    .lang-toggle:hover { border-color: var(--line-strong); background: #141419; }
+    .lang-toggle .chev { color: var(--muted); font-size: 9px; margin-left: 1px; transition: transform .18s ease; }
+    .lang-select.open .lang-toggle .chev { transform: rotate(180deg); }
+    .lang-menu {
+      position: absolute; right: 0; top: calc(100% + 8px); min-width: 250px;
+      background: #0d0d11; border: 1px solid var(--line-strong); border-radius: 14px; padding: 6px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.6); display: none; z-index: 60;
+    }
+    .lang-select.open .lang-menu { display: block; }
+    .lang-option {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border: 0; border-radius: 9px; background: transparent;
+      color: #d4d4dd; font: inherit; font-size: 13.5px; cursor: pointer; text-align: left;
+      transition: background .15s ease, color .15s ease;
+    }
+    .lang-option:hover { background: rgba(255,255,255,.07); color: #fff; }
+    .lang-option .flag { width: 22px; height: 15px; flex: 0 0 auto; }
+    .lang-option .code { margin-left: auto; font-size: 10.5px; letter-spacing: 1px; color: var(--dim); font-weight: 700; }
+    .lang-option.active { background: rgba(255,255,255,.09); color: #fff; }
+    .lang-option.active .code { color: #fff; }
+    .flag { display: inline-block; object-fit: cover; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.2); vertical-align: middle; }
+    .lang-toggle .flag { width: 21px; height: 14px; }
+    @media (max-width: 520px) {
+      .lang-toggle { padding: 7px 10px; gap: 7px; font-size: 12px; max-width: 165px; }
+      .lang-toggle #lang-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .lang-menu { min-width: 225px; }
     }
   </style>
 </head>
@@ -199,13 +235,25 @@
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="#top" aria-label="NOT FOUND — NTFD">
+    <a class="brand" href="#top" aria-label="Not Found">
       <img src="assets/n-mark.png" alt="">
-      <span class="brand-name">NOT FOUND<small>NTFD • TERMOS</small></span>
+      <span class="brand-name">Not Found<small id="brand-sub">Termos de Serviço</small></span>
     </a>
-    <div class="lang-switch" role="group" aria-label="Idioma / Language">
-      <button class="lang-btn active" data-lang="pt" type="button">PT</button>
-      <button class="lang-btn" data-lang="en" type="button">EN</button>
+    <div class="lang-select" id="lang-select">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Idioma / Language">
+        <img class="flag" id="lang-flag" src="assets/flags/br.svg" alt="">
+        <span id="lang-label">Português (Brasil)</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Idioma / Language">
+        <button class="lang-option active" type="button" role="option" data-lang="pt" aria-selected="true"><img class="flag" src="assets/flags/br.svg" alt=""><span>Português (Brasil)</span><span class="code">PT-BR</span></button>
+        <button class="lang-option" type="button" role="option" data-lang="en" aria-selected="false"><img class="flag" src="assets/flags/us.svg" alt=""><span>English</span><span class="code">EN</span></button>
+        <button class="lang-option" type="button" role="option" data-lang="es" aria-selected="false"><img class="flag" src="assets/flags/es.svg" alt=""><span>Español</span><span class="code">ES</span></button>
+        <button class="lang-option" type="button" role="option" data-lang="fr" aria-selected="false"><img class="flag" src="assets/flags/fr.svg" alt=""><span>Français</span><span class="code">FR</span></button>
+        <button class="lang-option" type="button" role="option" data-lang="ptpt" aria-selected="false"><img class="flag" src="assets/flags/pt.svg" alt=""><span>Português (Portugal)</span><span class="code">PT</span></button>
+        <button class="lang-option" type="button" role="option" data-lang="zh" aria-selected="false"><img class="flag" src="assets/flags/cn.svg" alt=""><span>中文 (简体)</span><span class="code">ZH</span></button>
+        <button class="lang-option" type="button" role="option" data-lang="ja" aria-selected="false"><img class="flag" src="assets/flags/jp.svg" alt=""><span>日本語</span><span class="code">JA</span></button>
+      </div>
     </div>
   </div>
 </header>
@@ -213,13 +261,13 @@
 <main class="wrap" id="top">
 
   <!-- ============================ PORTUGUÊS ============================ -->
-  <div class="lang-pt">
+  <div class="lang-block active" data-lang="pt">
     <section class="hero">
       <span class="eyebrow">Documento oficial • Versão 1.0</span>
       <h1>Termos de Serviço</h1>
-      <p class="sub">Leia atentamente antes de adquirir qualquer produto da <b>NOT FOUND (NTFD)</b>. Ao concluir uma compra, você declara ter lido, compreendido e aceitado todas as condições abaixo.</p>
+      <p class="sub">Leia atentamente antes de adquirir qualquer produto da <b>Not Found</b>. Ao concluir uma compra, você declara ter lido, compreendido e aceitado todas as condições abaixo.</p>
       <div class="meta">
-        <span class="chip">Loja: <b>NOT FOUND (NTFD)</b></span>
+        <span class="chip">Loja: <b>Not Found</b></span>
         <span class="chip">Última atualização: <b>15 de dezembro de 2026</b></span>
         <span class="chip">Produtos: <b>digitais / licenças de uso</b></span>
       </div>
@@ -272,17 +320,17 @@
     <article class="content">
       <section class="clause" id="pt-1">
         <h2><span class="num">01</span> Aceitação dos termos</h2>
-        <p><b>1.1.</b> A compra, o acesso ou o uso de qualquer produto da NOT FOUND (NTFD) implica a aceitação integral destes Termos de Serviço.</p>
+        <p><b>1.1.</b> A compra, o acesso ou o uso de qualquer produto da Not Found implica a aceitação integral destes Termos de Serviço.</p>
         <p><b>1.2.</b> Caso não concorde com qualquer condição, não finalize a compra e não utilize o produto.</p>
-        <p><b>1.3.</b> Estes Termos aplicam-se à loja, ao servidor oficial no Discord e aos canais oficiais de atendimento da NOT FOUND (NTFD).</p>
+        <p><b>1.3.</b> Estes Termos aplicam-se à loja, ao servidor oficial no Discord e aos canais oficiais de atendimento da Not Found.</p>
       </section>
 
       <section class="clause" id="pt-2">
         <h2><span class="num">02</span> Sobre a loja e o produto</h2>
-        <p><b>2.1.</b> A NOT FOUND (NTFD) disponibiliza produtos digitais e licenças de uso de software (incluindo o cheat/loader NTFD), entregues por meio digital.</p>
+        <p><b>2.1.</b> A Not Found disponibiliza produtos digitais e licenças de uso de software (incluindo o cheat/loader NTFD), entregues por meio digital.</p>
         <p><b>2.2.</b> O produto é licenciado para uso pessoal; não há transferência de propriedade do código-fonte, da marca ou de qualquer direito além da licença de uso prevista nestes Termos.</p>
         <p><b>2.3.</b> Descrições, imagens e funcionalidades podem ser atualizadas para refletir melhorias, correções e mudanças no produto.</p>
-        <p><b>2.4.</b> A NOT FOUND (NTFD) não é afiliada, associada ou endossada pela Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord ou Microsoft.</p>
+        <p><b>2.4.</b> A Not Found não é afiliada, associada ou endossada pela Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord ou Microsoft.</p>
       </section>
 
       <section class="clause" id="pt-3">
@@ -336,7 +384,7 @@
         <h2><span class="num">08</span> Atualizações, manutenção e suporte</h2>
         <p><b>8.1.</b> Atualizações e suporte são fornecidos conforme a disponibilidade da equipe, sem garantia de periodicidade ou prazo específico.</p>
         <p><b>8.2.</b> Períodos de manutenção, instabilidade, mudanças em jogos/plataformas ou necessidade de atualização não geram direito automático a reembolso.</p>
-        <p><b>8.3.</b> O suporte oficial é prestado exclusivamente pelos canais oficiais da NOT FOUND (NTFD), prioritariamente no servidor oficial do Discord.</p>
+        <p><b>8.3.</b> O suporte oficial é prestado exclusivamente pelos canais oficiais da Not Found, prioritariamente no servidor oficial do Discord.</p>
       </section>
 
       <section class="clause" id="pt-9">
@@ -383,7 +431,7 @@
 
       <section class="clause" id="pt-12">
         <h2><span class="num">12</span> Antifraude, recusa e suspensão</h2>
-        <p><b>12.1.</b> Em caso de suspeita de fraude, dados inconsistentes, tentativa de burlar sistemas de segurança, compartilhamento irregular, chargeback indevido ou descumprimento destes Termos, a NOT FOUND (NTFD) poderá recusar a venda, suspender ou encerrar o acesso, sem prejuízo de outras medidas cabíveis.</p>
+        <p><b>12.1.</b> Em caso de suspeita de fraude, dados inconsistentes, tentativa de burlar sistemas de segurança, compartilhamento irregular, chargeback indevido ou descumprimento destes Termos, a Not Found poderá recusar a venda, suspender ou encerrar o acesso, sem prejuízo de outras medidas cabíveis.</p>
         <p><b>12.2.</b> A suspensão preventiva pode ocorrer até que a situação seja devidamente esclarecida.</p>
       </section>
 
@@ -391,13 +439,13 @@
         <h2><span class="num">13</span> Discord e canais oficiais</h2>
         <p><b>13.1.</b> O cliente deve respeitar as regras do servidor oficial no Discord e as diretrizes da própria plataforma Discord.</p>
         <p><b>13.2.</b> O descumprimento pode resultar em advertência, mute, suspensão ou remoção do servidor e/ou do acesso aos produtos, conforme a gravidade.</p>
-        <p><b>13.3.</b> Nenhum membro autorizado da equipe solicitará pagamentos ou informações por contatos não oficiais. Desconfie de mensagens privadas de terceiros se passando pela NOT FOUND/NTFD.</p>
+        <p><b>13.3.</b> Nenhum membro autorizado da equipe solicitará pagamentos ou informações por contatos não oficiais. Desconfie de mensagens privadas de terceiros se passando pela Not Found.</p>
       </section>
 
       <section class="clause" id="pt-14">
         <h2><span class="num">14</span> Responsabilidade do cliente e limitações</h2>
         <p><b>14.1.</b> O cliente é responsável pelo uso do produto e por suas próprias ações após a entrega/instalação, comprometendo-se a cumprir a legislação aplicável e os termos de terceiros.</p>
-        <p><b>14.2.</b> A NOT FOUND (NTFD) não se responsabiliza por consequências decorrentes de uso inadequado, contrário às orientações fornecidas, ou por sanções aplicadas por terceiros em razão das ações do cliente.</p>
+        <p><b>14.2.</b> A Not Found não se responsabiliza por consequências decorrentes de uso inadequado, contrário às orientações fornecidas, ou por sanções aplicadas por terceiros em razão das ações do cliente.</p>
         <p><b>14.3.</b> O produto é fornecido “como está”, com os recursos descritos no momento da compra, sem garantia de ausência de falhas ou compatibilidade com todos os cenários possíveis.</p>
       </section>
 
@@ -422,7 +470,7 @@
 
       <section class="clause" id="pt-18">
         <h2><span class="num">18</span> Contato e suporte</h2>
-        <p><b>18.1.</b> O atendimento ocorre exclusivamente pelos canais oficiais divulgados pela NOT FOUND (NTFD), prioritariamente pelo servidor oficial no Discord e pelos tickets de suporte.</p>
+        <p><b>18.1.</b> O atendimento ocorre exclusivamente pelos canais oficiais divulgados pela Not Found, prioritariamente pelo servidor oficial no Discord e pelos tickets de suporte.</p>
         <p><b>18.2.</b> Ao abrir um ticket, descreva o problema com detalhes, envie prints/vídeos e o comprovante de compra quando solicitado.</p>
       </section>
 
@@ -434,13 +482,13 @@
   </div>
 
   <!-- ============================ ENGLISH ============================ -->
-  <div class="lang-en">
+  <div class="lang-block" data-lang="en">
     <section class="hero">
       <span class="eyebrow">Official document • Version 1.0</span>
       <h1>Terms of Service</h1>
-      <p class="sub">Please read carefully before purchasing any <b>NOT FOUND (NTFD)</b> product. By completing a purchase, you confirm that you have read, understood, and agreed to all conditions below.</p>
+      <p class="sub">Please read carefully before purchasing any <b>Not Found</b> product. By completing a purchase, you confirm that you have read, understood, and agreed to all conditions below.</p>
       <div class="meta">
-        <span class="chip">Store: <b>NOT FOUND (NTFD)</b></span>
+        <span class="chip">Store: <b>Not Found</b></span>
         <span class="chip">Last updated: <b>December 15, 2026</b></span>
         <span class="chip">Products: <b>digital goods / usage licenses</b></span>
       </div>
@@ -493,17 +541,17 @@
     <article class="content">
       <section class="clause" id="en-1">
         <h2><span class="num">01</span> Acceptance of terms</h2>
-        <p><b>1.1.</b> Purchasing, accessing, or using any NOT FOUND (NTFD) product implies full acceptance of these Terms of Service.</p>
+        <p><b>1.1.</b> Purchasing, accessing, or using any Not Found product implies full acceptance of these Terms of Service.</p>
         <p><b>1.2.</b> If you do not agree with any condition, do not complete the purchase and do not use the product.</p>
-        <p><b>1.3.</b> These Terms apply to the store, the official Discord server, and the official support channels of NOT FOUND (NTFD).</p>
+        <p><b>1.3.</b> These Terms apply to the store, the official Discord server, and the official support channels of Not Found.</p>
       </section>
 
       <section class="clause" id="en-2">
         <h2><span class="num">02</span> About the store and product</h2>
-        <p><b>2.1.</b> NOT FOUND (NTFD) provides digital products and software usage licenses (including the NTFD cheat/loader), delivered digitally.</p>
+        <p><b>2.1.</b> Not Found provides digital products and software usage licenses (including the NTFD cheat/loader), delivered digitally.</p>
         <p><b>2.2.</b> The product is licensed for personal use; no ownership of source code, brand, or any rights beyond the usage license set forth herein is transferred.</p>
         <p><b>2.3.</b> Descriptions, images, and features may be updated to reflect improvements, fixes, and changes to the product.</p>
-        <p><b>2.4.</b> NOT FOUND (NTFD) is not affiliated with, associated with, or endorsed by Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord, or Microsoft.</p>
+        <p><b>2.4.</b> Not Found is not affiliated with, associated with, or endorsed by Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord, or Microsoft.</p>
       </section>
 
       <section class="clause" id="en-3">
@@ -557,7 +605,7 @@
         <h2><span class="num">08</span> Updates, maintenance and support</h2>
         <p><b>8.1.</b> Updates and support are provided according to team availability, with no guarantee of specific frequency or deadlines.</p>
         <p><b>8.2.</b> Maintenance periods, instability, changes to games/platforms, or the need for an update do not automatically entitle a refund.</p>
-        <p><b>8.3.</b> Official support is provided exclusively through the official channels of NOT FOUND (NTFD), primarily on the official Discord server.</p>
+        <p><b>8.3.</b> Official support is provided exclusively through the official channels of Not Found, primarily on the official Discord server.</p>
       </section>
 
       <section class="clause" id="en-9">
@@ -604,7 +652,7 @@
 
       <section class="clause" id="en-12">
         <h2><span class="num">12</span> Anti-fraud, refusal and suspension</h2>
-        <p><b>12.1.</b> In case of suspected fraud, inconsistent information, attempts to bypass security systems, improper sharing, improper chargeback, or violation of these Terms, NOT FOUND (NTFD) may refuse the sale, suspend, or terminate access, without prejudice to other applicable measures.</p>
+        <p><b>12.1.</b> In case of suspected fraud, inconsistent information, attempts to bypass security systems, improper sharing, improper chargeback, or violation of these Terms, Not Found may refuse the sale, suspend, or terminate access, without prejudice to other applicable measures.</p>
         <p><b>12.2.</b> Preventive suspension may occur until the situation is properly clarified.</p>
       </section>
 
@@ -612,13 +660,13 @@
         <h2><span class="num">13</span> Discord and official channels</h2>
         <p><b>13.1.</b> The customer must respect the rules of the official Discord server and Discord's own guidelines.</p>
         <p><b>13.2.</b> Violation may result in warning, mute, suspension, or removal from the server and/or product access, depending on severity.</p>
-        <p><b>13.3.</b> No authorized team member will request payments or information through unofficial contacts. Be cautious of private messages from third parties impersonating NOT FOUND/NTFD.</p>
+        <p><b>13.3.</b> No authorized team member will request payments or information through unofficial contacts. Be cautious of private messages from third parties impersonating Not Found.</p>
       </section>
 
       <section class="clause" id="en-14">
         <h2><span class="num">14</span> Customer responsibility and limitations</h2>
         <p><b>14.1.</b> The customer is responsible for using the product and for their own actions after delivery/installation, agreeing to comply with applicable law and third-party terms.</p>
-        <p><b>14.2.</b> NOT FOUND (NTFD) is not responsible for consequences arising from improper use, use contrary to the instructions provided, or sanctions imposed by third parties due to the customer's actions.</p>
+        <p><b>14.2.</b> Not Found is not responsible for consequences arising from improper use, use contrary to the instructions provided, or sanctions imposed by third parties due to the customer's actions.</p>
         <p><b>14.3.</b> The product is provided “as is”, with the features described at the time of purchase, without warranty of being error-free or compatible with every possible scenario.</p>
       </section>
 
@@ -643,7 +691,7 @@
 
       <section class="clause" id="en-18">
         <h2><span class="num">18</span> Contact and support</h2>
-        <p><b>18.1.</b> Support is provided exclusively through the official channels published by NOT FOUND (NTFD), primarily the official Discord server and support tickets.</p>
+        <p><b>18.1.</b> Support is provided exclusively through the official channels published by Not Found, primarily the official Discord server and support tickets.</p>
         <p><b>18.2.</b> When opening a ticket, describe the issue in detail, attach screenshots/videos, and provide proof of purchase when requested.</p>
       </section>
 
@@ -654,30 +702,1169 @@
     </article>
   </div>
 
+  <!-- ============================ OUTROS IDIOMAS ============================ -->
+  <div class="lang-block" data-lang="es">
+    <section class="hero">
+      <span class="eyebrow">Documento oficial • Versión 1.0</span>
+      <h1>Términos de Servicio</h1>
+      <p class="sub">Lee atentamente antes de adquirir cualquier producto de <b>Not Found</b>. Al completar una compra, declaras haber leído, comprendido y aceptado todas las condiciones siguientes.</p>
+      <div class="meta">
+        <span class="chip">Tienda: <b>Not Found</b></span>
+        <span class="chip">Última actualización: <b>15 de diciembre de 2026</b></span>
+        <span class="chip">Productos: <b>digitales / licencias de uso</b></span>
+      </div>
+    </section>
+
+    <section class="quick" aria-label="Avisos importantes">
+      <div class="quick-card danger">
+        <h3>Producto no reembolsable</h3>
+        <p>Por regla general, <b>no hay reembolsos</b> tras la entrega/acceso. Solo revisamos reembolsos cuando existe un <b>buen motivo</b> (p. ej., fallo comprobado de entrega, defecto sin solución, cobro duplicado o derecho legal).</p>
+        <a href="#es-9">Ver política de reembolso ↓</a>
+      </div>
+      <div class="quick-card">
+        <h3>Dependencias obligatorias</h3>
+        <p>Es <b>obligatorio descargar e instalar todas las dependencias</b> exigidas por el producto, siguiendo las instrucciones oficiales. Sin ellas, el cheat puede no funcionar.</p>
+      </div>
+      <div class="quick-card">
+        <h3>PC débil / inferior a DDR4</h3>
+        <p>En ordenadores débiles, con memoria <b>inferior a DDR4</b> (como DDR3 o anterior) y hardware antiguo, el <b>rendimiento puede ser malo</b>.</p>
+      </div>
+      <div class="quick-card">
+        <h3>Windows modificado</h3>
+        <p>El cheat <b>puede no abrirse</b> o fallar en <b>Windows modificados</b>, ISOs personalizadas o builds alteradas.</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Índice">
+      <h2>Índice</h2>
+      <div class="toc-grid">
+        <a href="#es-1"><span>01</span> Aceptación de los términos</a>
+        <a href="#es-2"><span>02</span> Sobre la tienda y el producto</a>
+        <a href="#es-3"><span>03</span> Dependencias obligatorias</a>
+        <a href="#es-4"><span>04</span> Requisitos de hardware y rendimiento</a>
+        <a href="#es-5"><span>05</span> Compatibilidad con Windows</a>
+        <a href="#es-6"><span>06</span> Entrega, instalación y acceso</a>
+        <a href="#es-7"><span>07</span> Licencia y restricciones de uso</a>
+        <a href="#es-8"><span>08</span> Actualizaciones, mantenimiento y soporte</a>
+        <a href="#es-9"><span>09</span> Política de reembolso y cancelación</a>
+        <a href="#es-10"><span>10</span> Pago, comprobante y chargeback</a>
+        <a href="#es-11"><span>11</span> Seguridad, verificación y protección de datos (LGPD)</a>
+        <a href="#es-12"><span>12</span> Antifraude, rechazo y suspensión</a>
+        <a href="#es-13"><span>13</span> Discord y canales oficiales</a>
+        <a href="#es-14"><span>14</span> Responsabilidad del cliente y limitaciones</a>
+        <a href="#es-15"><span>15</span> Capacidad legal</a>
+        <a href="#es-16"><span>16</span> Cambios en estos términos</a>
+        <a href="#es-17"><span>17</span> Legislación aplicable</a>
+        <a href="#es-18"><span>18</span> Contacto y soporte</a>
+      </div>
+    </nav>
+
+    <article class="content">
+      <section class="clause" id="es-1">
+        <h2><span class="num">01</span> Aceptación de los términos</h2>
+        <p><b>1.1.</b> La compra, el acceso o el uso de cualquier producto de Not Found implica la aceptación total de estos Términos de Servicio.</p>
+        <p><b>1.2.</b> Si no está de acuerdo con alguna condición, no finalice la compra ni utilice el producto.</p>
+        <p><b>1.3.</b> Estos Términos se aplican a la tienda, al servidor oficial de Discord y a los canales oficiales de atención de Not Found.</p>
+      </section>
+
+      <section class="clause" id="es-2">
+        <h2><span class="num">02</span> Sobre la tienda y el producto</h2>
+        <p><b>2.1.</b> Not Found ofrece productos digitales y licencias de uso de software (incluido el cheat/loader NTFD), entregados por medios digitales.</p>
+        <p><b>2.2.</b> El producto se licencia para uso personal; no se transfiere la propiedad del código fuente, la marca ni derechos distintos de la licencia de uso prevista en estos Términos.</p>
+        <p><b>2.3.</b> Las descripciones, imágenes y funcionalidades pueden actualizarse para reflejar mejoras, correcciones y cambios en el producto.</p>
+        <p><b>2.4.</b> Not Found no está afiliada, asociada ni respaldada por Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord ni Microsoft.</p>
+      </section>
+
+      <section class="clause" id="es-3">
+        <h2><span class="num">03</span> Dependencias obligatorias</h2>
+        <p><b>3.1.</b> <b>Es obligatorio descargar e instalar todas las dependencias exigidas por el producto</b>, según las instrucciones oficiales proporcionadas por el equipo (incluidos redistribuibles, bibliotecas, runtimes y herramientas indicadas en la guía de instalación).</p>
+        <p><b>3.2.</b> El cliente debe descargar las dependencias solo de fuentes oficiales indicadas por el equipo, mantenerlas actualizadas y no eliminar, bloquear ni modificar sus archivos.</p>
+        <p><b>3.3.</b> La falta de instalación, eliminación, bloqueo por antivirus/políticas del sistema o uso de versiones incompatibles de las dependencias puede impedir el funcionamiento del cheat.</p>
+        <p><b>3.4.</b> Los fallos derivados de la falta de dependencias o de una configuración incorrecta son responsabilidad del cliente y no dan derecho a reembolso.</p>
+      </section>
+
+      <section class="clause" id="es-4">
+        <h2><span class="num">04</span> Requisitos de hardware y rendimiento</h2>
+        <p><b>4.1.</b> El producto está diseñado para ordenadores con hardware compatible y actualizado.</p>
+        <p><b>4.2.</b> En <b>PCs débiles o antiguos</b> —especialmente con <b>memoria RAM inferior a DDR4</b> (como DDR3 o anterior), procesadores antiguos o tarjetas gráficas viejas— el <b>rendimiento puede ser malo</b>, con caídas de FPS, bloqueos, lentitud o inestabilidad.</p>
+        <p><b>4.3.</b> No se garantiza un rendimiento mínimo, tasa de fotogramas ni funcionamiento sin pérdida de rendimiento en equipos por debajo de los requisitos recomendados.</p>
+        <p><b>4.4.</b> El cliente debe comprobar sus requisitos antes de comprar. El rendimiento deficiente en un PC débil no se considera defecto del producto y no da derecho a reembolso.</p>
+      </section>
+
+      <section class="clause" id="es-5">
+        <h2><span class="num">05</span> Compatibilidad con Windows</h2>
+        <p><b>5.1.</b> La compatibilidad está prevista con versiones originales y actualizadas de <b>Windows 10/11 de 64 bits</b>, según los requisitos indicados por el equipo.</p>
+        <p><b>5.2.</b> El cheat <b>puede no abrirse</b>, cerrarse solo o funcionar parcialmente en <b>Windows modificados</b> —incluidas ISOs alteradas, builds personalizadas, sistemas “lite”/debloat, ajustes del registro, parches del kernel o modificaciones no oficiales.</p>
+        <p><b>5.3.</b> No nos responsabilizamos de incompatibilidades causadas por modificaciones del sistema operativo.</p>
+        <p><b>5.4.</b> Recomendamos usar Windows original actualizado. Los problemas con Windows modificado no se consideran defecto del producto y no dan derecho a reembolso.</p>
+      </section>
+
+      <section class="clause" id="es-6">
+        <h2><span class="num">06</span> Entrega, instalación y acceso</h2>
+        <p><b>6.1.</b> La entrega es digital y se realiza tras la confirmación del pago, por los medios oficiales de la tienda (panel, ticket o instrucciones del equipo).</p>
+        <p><b>6.2.</b> Puede ser necesaria la instalación y configuración del producto y de las dependencias. Cuando corresponda, el soporte podrá orientar el proceso, incluso por acceso remoto debidamente autorizado por el cliente.</p>
+        <p><b>6.3.</b> El cliente debe facilitar datos de contacto correctos y seguir el ticket. Los retrasos causados por datos incorrectos o la falta de respuesta del cliente no son responsabilidad de la tienda.</p>
+        <p><b>6.4.</b> Nunca comparta contraseñas personales por mensaje privado. Las herramientas de acceso remoto solo deben usarse bajo orientación del equipo y con autorización del cliente.</p>
+      </section>
+
+      <section class="clause" id="es-7">
+        <h2><span class="num">07</span> Licencia y restricciones de uso</h2>
+        <p><b>7.1.</b> La licencia es personal, limitada, intransferible y revocable, válida mientras el proyecto y los servicios relacionados estén disponibles.</p>
+        <p><b>7.2.</b> Cuando el producto se anuncie como “vitalicio” o “lifetime”, significa acceso mientras el proyecto y los servicios relacionados sigan activos — no constituye garantía de mantenimiento o disponibilidad indefinida si el proyecto se cierra.</p>
+        <p><b>7.3.</b> Está prohibido:</p>
+        <ul>
+          <li>revender, alquilar, compartir o redistribuir el producto;</li>
+          <li>compartir cuentas, archivos, claves o credenciales de acceso;</li>
+          <li>eludir licencias, protecciones o sistemas antifraude;</li>
+          <li>realizar ingeniería inversa para redistribución o comercialización;</li>
+          <li>usar el producto para actividades ilegales o que infrinjan estos Términos.</li>
+        </ul>
+        <p><b>7.4.</b> El incumplimiento autoriza la suspensión o cancelación del acceso, sin reembolso y sin perjuicio de otras medidas aplicables.</p>
+      </section>
+
+      <section class="clause" id="es-8">
+        <h2><span class="num">08</span> Actualizaciones, mantenimiento y soporte</h2>
+        <p><b>8.1.</b> Las actualizaciones y el soporte se prestan según la disponibilidad del equipo, sin garantía de periodicidad ni plazos concretos.</p>
+        <p><b>8.2.</b> Los periodos de mantenimiento, inestabilidad, cambios en juegos/plataformas o la necesidad de actualización no generan automáticamente derecho a reembolso.</p>
+        <p><b>8.3.</b> El soporte oficial se presta exclusivamente a través de los canales oficiales de Not Found, principalmente en el servidor oficial de Discord.</p>
+      </section>
+
+      <section class="clause" id="es-9">
+        <h2><span class="num">09</span> Política de reembolso y cancelación</h2>
+        <div class="warn-box red"><b>Aviso importante:</b> al tratarse de un producto digital de acceso inmediato, el producto es, por regla general, <b>no reembolsable</b> tras la entrega y/o el acceso. La revisión de reembolsos solo se realiza cuando existe un <b>buen motivo</b>.</div>
+        <p><b>9.1.</b> Podremos revisar una solicitud de reembolso cuando exista un buen motivo comprobado, como:</p>
+        <ul>
+          <li>cobro duplicado;</li>
+          <li>pago aprobado sin entrega del producto tras intento de soporte;</li>
+          <li>defecto técnico grave que el soporte no pueda resolver;</li>
+          <li>error evidente de la tienda en la entrega;</li>
+          <li>supuestos garantizados por la legislación aplicable.</li>
+        </ul>
+        <p><b>9.2.</b> No se consideran buenos motivos para reembolso, entre otros:</p>
+        <ul>
+          <li>incompatibilidad del ordenador del cliente, incluido PC débil o memoria inferior a DDR4;</li>
+          <li>falta de instalación de las dependencias obligatorias;</li>
+          <li>uso de Windows modificado;</li>
+          <li>rendimiento inferior al esperado;</li>
+          <li>desistimiento o arrepentimiento tras acceder al producto;</li>
+          <li>uso incorrecto o incumplimiento de estos Términos;</li>
+          <li>sanciones o baneos impuestos por terceros;</li>
+          <li>cambios en plataformas o juegos después de la compra.</li>
+        </ul>
+        <p><b>9.3.</b> En cualquier caso, se preservan los derechos previstos por la ley.</p>
+        <p><b>9.4.</b> Las solicitudes deben realizarse por el canal oficial de soporte, con comprobante y datos de la compra.</p>
+      </section>
+
+      <section class="clause" id="es-10">
+        <h2><span class="num">10</span> Pago, comprobante y chargeback</h2>
+        <p><b>10.1.</b> El cliente debe conservar el comprobante de pago y presentarlo cuando se le solicite para validar la compra.</p>
+        <p><b>10.2.</b> La falta de presentación de un comprobante válido cuando se solicite puede suspender el acceso hasta su regularización.</p>
+        <p><b>10.3.</b> El fraude, los contracargos indebidos (chargeback) o las disputas sin contacto previo con soporte pueden suponer un baneo permanente y el bloqueo de licencias y servicios.</p>
+        <p><b>10.4.</b> La tienda se reserva el derecho de suspender la entrega mientras investiga pagos marcados como sospechosos.</p>
+      </section>
+
+      <section class="clause" id="es-11">
+        <h2><span class="num">11</span> Seguridad, verificación y protección de datos (LGPD)</h2>
+        <p><b>11.1.</b> Para prevenir fraudes y por seguridad, podremos solicitar solo la información estrictamente necesaria para validar la compra, como comprobante de pago, datos de contacto y, cuando sea imprescindible, documento de identidad.</p>
+        <p><b>11.2.</b> No solicitamos contraseñas personales ni acceso a su cuenta. Nunca envíe esos datos.</p>
+        <p><b>11.3.</b> Los datos facilitados se tratarán exclusivamente para seguridad, verificación de compra, soporte y cumplimiento de obligaciones legales, conforme a la LGPD, con medidas razonables de protección y acceso restringido al personal autorizado.</p>
+        <p><b>11.4.</b> El cliente puede solicitar la eliminación de datos innecesarios por los canales oficiales, salvo obligaciones legales de conservación.</p>
+      </section>
+
+      <section class="clause" id="es-12">
+        <h2><span class="num">12</span> Antifraude, rechazo y suspensión</h2>
+        <p><b>12.1.</b> En caso de sospecha de fraude, datos incoherentes, intento de eludir sistemas de seguridad, uso compartido indebido, contracargo indebido o incumplimiento de estos Términos, Not Found podrá rechazar la venta, suspender o cancelar el acceso, sin perjuicio de otras medidas aplicables.</p>
+        <p><b>12.2.</b> La suspensión preventiva podrá aplicarse hasta que la situación se aclare debidamente.</p>
+      </section>
+
+      <section class="clause" id="es-13">
+        <h2><span class="num">13</span> Discord y canales oficiales</h2>
+        <p><b>13.1.</b> El cliente debe respetar las reglas del servidor oficial de Discord y las directrices de la propia plataforma Discord.</p>
+        <p><b>13.2.</b> El incumplimiento puede dar lugar a advertencia, silencio (mute), suspensión o expulsión del servidor y/o del acceso a los productos, según la gravedad.</p>
+        <p><b>13.3.</b> Ningún miembro autorizado del equipo solicitará pagos ni información por contactos no oficiales. Desconfíe de mensajes privados de terceros que se hagan pasar por Not Found.</p>
+      </section>
+
+      <section class="clause" id="es-14">
+        <h2><span class="num">14</span> Responsabilidad del cliente y limitaciones</h2>
+        <p><b>14.1.</b> El cliente es responsable del uso del producto y de sus propias acciones tras la entrega/instalación, comprometiéndose a cumplir la legislación aplicable y los términos de terceros.</p>
+        <p><b>14.2.</b> Not Found no se responsabiliza de las consecuencias derivadas de un uso inadecuado, contrario a las instrucciones facilitadas, ni de sanciones impuestas por terceros debido a las acciones del cliente.</p>
+        <p><b>14.3.</b> El producto se proporciona “tal cual”, con las funciones descritas en el momento de la compra, sin garantía de ausencia de errores o compatibilidad con todos los escenarios posibles.</p>
+      </section>
+
+      <section class="clause" id="es-15">
+        <h2><span class="num">15</span> Capacidad legal</h2>
+        <p><b>15.1.</b> El cliente declara tener al menos 18 años y plena capacidad jurídica para contratar.</p>
+        <p><b>15.2.</b> Los menores de edad solo deben comprar con autorización y supervisión de su tutor legal, quien asume la responsabilidad de la compra.</p>
+      </section>
+
+      <section class="clause" id="es-16">
+        <h2><span class="num">16</span> Cambios en estos términos</h2>
+        <p><b>16.1.</b> Estos Términos pueden actualizarse en cualquier momento para reflejar cambios en el producto, la tienda o la legislación aplicable.</p>
+        <p><b>16.2.</b> La versión vigente estará siempre en esta página, con la fecha de actualización. El uso o una nueva compra tras la publicación implican la aceptación de la versión actualizada.</p>
+        <p><b>16.3.</b> Los cambios no se aplicarán retroactivamente para perjudicar derechos adquiridos de forma contraria a la ley.</p>
+      </section>
+
+      <section class="clause" id="es-17">
+        <h2><span class="num">17</span> Legislación aplicable</h2>
+        <p><b>17.1.</b> Estos Términos se rigen por las leyes de la República Federativa de Brasil.</p>
+        <p><b>17.2.</b> Los conflictos se analizarán conforme a la legislación aplicable, preservando la jurisdicción competente del consumidor cuando así lo exija la ley.</p>
+      </section>
+
+      <section class="clause" id="es-18">
+        <h2><span class="num">18</span> Contacto y soporte</h2>
+        <p><b>18.1.</b> La atención se presta exclusivamente por los canales oficiales divulgados por Not Found, principalmente el servidor oficial de Discord y los tickets de soporte.</p>
+        <p><b>18.2.</b> Al abrir un ticket, describa el problema en detalle, envíe capturas/vídeos y el comprobante de compra cuando se le solicite.</p>
+      </section>
+
+      <div class="final">
+        <b>Importante</b>
+        <p>Al completar una compra, declaras haber leído, comprendido y aceptado estos Términos de Servicio. Si tienes dudas, contacta con el soporte oficial <b>antes</b> de finalizar la compra.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="lang-block" data-lang="fr">
+    <section class="hero">
+      <span class="eyebrow">Document officiel • Version 1.0</span>
+      <h1>Conditions de Service</h1>
+      <p class="sub">Veuillez lire attentivement avant d'acheter tout produit <b>Not Found</b>. En finalisant un achat, vous déclarez avoir lu, compris et accepté toutes les conditions ci-dessous.</p>
+      <div class="meta">
+        <span class="chip">Boutique : <b>Not Found</b></span>
+        <span class="chip">Dernière mise à jour : <b>15 décembre 2026</b></span>
+        <span class="chip">Produits : <b>numériques / licences d'utilisation</b></span>
+      </div>
+    </section>
+
+    <section class="quick" aria-label="Avis importants">
+      <div class="quick-card danger">
+        <h3>Produit non remboursable</h3>
+        <p>En règle générale, <b>aucun remboursement</b> n'est effectué après la livraison/accès. Nous n'examinons un remboursement qu'en présence d'un <b>motif valable</b> (ex. : défaut de livraison prouvé, défaut insoluble, double facturation ou droit légal).</p>
+        <a href="#fr-9">Voir la politique de remboursement ↓</a>
+      </div>
+      <div class="quick-card">
+        <h3>Dépendances obligatoires</h3>
+        <p>Il est <b>obligatoire de télécharger et d'installer toutes les dépendances</b> requises par le produit, selon les instructions officielles. Sans elles, le cheat peut ne pas fonctionner.</p>
+      </div>
+      <div class="quick-card">
+        <h3>PC faible / inférieur à DDR4</h3>
+        <p>Sur les ordinateurs faibles ou anciens, notamment avec une mémoire <b>inférieure à DDR4</b> (DDR3 ou antérieure) et du matériel dépassé, les <b>performances peuvent être médiocres</b>.</p>
+      </div>
+      <div class="quick-card">
+        <h3>Windows modifié</h3>
+        <p>Le cheat <b>peut ne pas s'ouvrir</b> ou rencontrer des erreurs sous <b>Windows modifié</b>, ISO personnalisée ou build altérée.</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Sommaire">
+      <h2>Sommaire</h2>
+      <div class="toc-grid">
+        <a href="#fr-1"><span>01</span> Acceptation des conditions</a>
+        <a href="#fr-2"><span>02</span> À propos de la boutique et du produit</a>
+        <a href="#fr-3"><span>03</span> Dépendances obligatoires</a>
+        <a href="#fr-4"><span>04</span> Configuration matérielle et performances</a>
+        <a href="#fr-5"><span>05</span> Compatibilité Windows</a>
+        <a href="#fr-6"><span>06</span> Livraison, installation et accès</a>
+        <a href="#fr-7"><span>07</span> Licence et restrictions d'utilisation</a>
+        <a href="#fr-8"><span>08</span> Mises à jour, maintenance et support</a>
+        <a href="#fr-9"><span>09</span> Politique de remboursement et d'annulation</a>
+        <a href="#fr-10"><span>10</span> Paiement, reçu et chargeback</a>
+        <a href="#fr-11"><span>11</span> Sécurité, vérification et protection des données (LGPD)</a>
+        <a href="#fr-12"><span>12</span> Antifraude, refus et suspension</a>
+        <a href="#fr-13"><span>13</span> Discord et canaux officiels</a>
+        <a href="#fr-14"><span>14</span> Responsabilité du client et limitations</a>
+        <a href="#fr-15"><span>15</span> Capacité juridique</a>
+        <a href="#fr-16"><span>16</span> Modifications des présentes conditions</a>
+        <a href="#fr-17"><span>17</span> Droit applicable</a>
+        <a href="#fr-18"><span>18</span> Contact et support</a>
+      </div>
+    </nav>
+
+    <article class="content">
+      <section class="clause" id="fr-1">
+        <h2><span class="num">01</span> Acceptation des conditions</h2>
+        <p><b>1.1.</b> L'achat, l'accès ou l'utilisation de tout produit Not Found implique l'acceptation pleine et entière des présentes Conditions de Service.</p>
+        <p><b>1.2.</b> Si vous n'acceptez pas une condition, ne finalisez pas l'achat et n'utilisez pas le produit.</p>
+        <p><b>1.3.</b> Ces Conditions s'appliquent à la boutique, au serveur Discord officiel et aux canaux de support officiels de Not Found.</p>
+      </section>
+
+      <section class="clause" id="fr-2">
+        <h2><span class="num">02</span> À propos de la boutique et du produit</h2>
+        <p><b>2.1.</b> Not Found propose des produits numériques et des licences d'utilisation de logiciels (y compris le cheat/loader NTFD), livrés par voie numérique.</p>
+        <p><b>2.2.</b> Le produit est sous licence pour un usage personnel ; aucun transfert de propriété du code source, de la marque ou d'autres droits que la licence d'utilisation prévue aux présentes n'est effectué.</p>
+        <p><b>2.3.</b> Les descriptions, images et fonctionnalités peuvent être mises à jour pour refléter des améliorations, corrections et changements du produit.</p>
+        <p><b>2.4.</b> Not Found n'est ni affiliée, ni associée, ni approuvée par Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord ou Microsoft.</p>
+      </section>
+
+      <section class="clause" id="fr-3">
+        <h2><span class="num">03</span> Dépendances obligatoires</h2>
+        <p><b>3.1.</b> <b>Il est obligatoire de télécharger et d'installer toutes les dépendances requises par le produit</b>, conformément aux instructions officielles fournies par l'équipe (y compris redistribuables, bibliothèques, runtimes et outils indiqués dans le guide d'installation).</p>
+        <p><b>3.2.</b> Le client doit télécharger les dépendances uniquement depuis les sources officielles indiquées par l'équipe, les maintenir à jour et ne pas supprimer, bloquer ou modifier leurs fichiers.</p>
+        <p><b>3.3.</b> L'absence d'installation, la suppression, le blocage par antivirus/politiques système ou l'utilisation de versions incompatibles des dépendances peuvent empêcher le cheat de fonctionner.</p>
+        <p><b>3.4.</b> Les défaillances dues à l'absence de dépendances ou à une mauvaise configuration relèvent de la responsabilité du client et n'ouvrent droit à aucun remboursement.</p>
+      </section>
+
+      <section class="clause" id="fr-4">
+        <h2><span class="num">04</span> Configuration matérielle et performances</h2>
+        <p><b>4.1.</b> Le produit est conçu pour des ordinateurs dotés d'un matériel compatible et à jour.</p>
+        <p><b>4.2.</b> Sur les <b>PC faibles ou anciens</b> — en particulier avec une <b>mémoire RAM inférieure à DDR4</b> (comme DDR3 ou antérieure), des processeurs dépassés ou des cartes graphiques anciennes — les <b>performances peuvent être médiocres</b>, avec des chutes de FPS, des gels, des ralentissements ou de l'instabilité.</p>
+        <p><b>4.3.</b> Aucune performance minimale, fréquence d'images ou absence de perte de performance n'est garantie sur les machines inférieures aux prérequis recommandés.</p>
+        <p><b>4.4.</b> Le client doit vérifier ses prérequis avant l'achat. De mauvaises performances sur un PC faible ne constituent pas un défaut du produit et n'ouvrent droit à aucun remboursement.</p>
+      </section>
+
+      <section class="clause" id="fr-5">
+        <h2><span class="num">05</span> Compatibilité Windows</h2>
+        <p><b>5.1.</b> La compatibilité est prévue pour les versions originales et à jour de <b>Windows 10/11 64 bits</b>, selon les prérequis communiqués par l'équipe.</p>
+        <p><b>5.2.</b> Le cheat <b>peut ne pas s'ouvrir</b>, se fermer tout seul ou fonctionner partiellement sous <b>Windows modifié</b> — y compris ISO altérée, build personnalisée, système « lite »/débloaté, tweaks de registre, patchs de noyau ou modifications non officielles.</p>
+        <p><b>5.3.</b> Nous déclinons toute responsabilité en cas d'incompatibilité causée par des modifications du système d'exploitation.</p>
+        <p><b>5.4.</b> Nous recommandons Windows original à jour. Les problèmes avec Windows modifié ne sont pas considérés comme un défaut du produit et n'ouvrent droit à aucun remboursement.</p>
+      </section>
+
+      <section class="clause" id="fr-6">
+        <h2><span class="num">06</span> Livraison, installation et accès</h2>
+        <p><b>6.1.</b> La livraison est numérique et intervient après confirmation du paiement, via les canaux officiels de la boutique (panneau, ticket ou instructions de l'équipe).</p>
+        <p><b>6.2.</b> L'installation et la configuration du produit et des dépendances peuvent être nécessaires. Le cas échéant, le support peut guider la procédure, y compris par accès distant dûment autorisé par le client.</p>
+        <p><b>6.3.</b> Le client doit fournir des coordonnées exactes et suivre le ticket. Les retards causés par des informations incorrectes ou l'absence de réponse du client ne sont pas de la responsabilité de la boutique.</p>
+        <p><b>6.4.</b> Ne communiquez jamais vos mots de passe personnels par message privé. Les outils d'accès distant doivent être utilisés uniquement sous la conduite de l'équipe et avec l'autorisation du client.</p>
+      </section>
+
+      <section class="clause" id="fr-7">
+        <h2><span class="num">07</span> Licence et restrictions d'utilisation</h2>
+        <p><b>7.1.</b> La licence est personnelle, limitée, incessible et révocable, valable tant que le projet et les services associés restent disponibles.</p>
+        <p><b>7.2.</b> Lorsqu'un produit est annoncé comme « à vie » ou « lifetime », cela signifie un accès tant que le projet et les services associés restent actifs — ce n'est pas une garantie de maintenance ou de disponibilité indéfinie en cas d'arrêt du projet.</p>
+        <p><b>7.3.</b> Il est interdit de :</p>
+        <ul>
+          <li>revendre, louer, partager ou redistribuer le produit ;</li>
+          <li>partager des comptes, fichiers, clés ou identifiants ;</li>
+          <li>contourner les licences, protections ou systèmes antifraude ;</li>
+          <li>faire de l'ingénierie inverse à des fins de redistribution ou de commercialisation ;</li>
+          <li>utiliser le produit pour des activités illégales ou contraires aux présentes Conditions.</li>
+        </ul>
+        <p><b>7.4.</b> Tout manquement autorise la suspension ou la résiliation de l'accès, sans remboursement et sans préjudice d'autres mesures applicables.</p>
+      </section>
+
+      <section class="clause" id="fr-8">
+        <h2><span class="num">08</span> Mises à jour, maintenance et support</h2>
+        <p><b>8.1.</b> Les mises à jour et le support sont fournis selon la disponibilité de l'équipe, sans garantie de fréquence ou de délai précis.</p>
+        <p><b>8.2.</b> Les périodes de maintenance, d'instabilité, les changements de jeux/plateformes ou la nécessité d'une mise à jour n'ouvrent pas automatiquement droit à un remboursement.</p>
+        <p><b>8.3.</b> Le support officiel est assuré exclusivement via les canaux officiels de Not Found, principalement sur le serveur Discord officiel.</p>
+      </section>
+
+      <section class="clause" id="fr-9">
+        <h2><span class="num">09</span> Politique de remboursement et d'annulation</h2>
+        <div class="warn-box red"><b>Avis important :</b> s'agissant d'un produit numérique à accès immédiat, le produit n'est en règle générale <b>pas remboursable</b> après la livraison et/ou l'accès. Un remboursement n'est examiné qu'en présence d'un <b>motif valable</b>.</div>
+        <p><b>9.1.</b> Nous pourrons examiner une demande de remboursement en présence d'un motif valable prouvé, notamment :</p>
+        <ul>
+          <li>double facturation ;</li>
+          <li>paiement approuvé sans livraison du produit après tentative du support ;</li>
+          <li>défaut technique grave que le support ne peut résoudre ;</li>
+          <li>erreur manifeste de la boutique lors de la livraison ;</li>
+          <li>cas garantis par la législation applicable.</li>
+        </ul>
+        <p><b>9.2.</b> Ne sont pas considérés comme des motifs valables de remboursement, entre autres :</p>
+        <ul>
+          <li>l'incompatibilité de l'ordinateur du client, y compris PC faible ou mémoire inférieure à DDR4 ;</li>
+          <li>l'absence d'installation des dépendances obligatoires ;</li>
+          <li>l'utilisation de Windows modifié ;</li>
+          <li>des performances inférieures aux attentes ;</li>
+          <li>la rétractation ou le regret après accès au produit ;</li>
+          <li>le mauvais usage ou le non-respect des présentes Conditions ;</li>
+          <li>les sanctions ou bannissements infligés par des tiers ;</li>
+          <li>les changements de plateformes ou de jeux après l'achat.</li>
+        </ul>
+        <p><b>9.3.</b> En tout état de cause, les droits prévus par la loi sont préservés.</p>
+        <p><b>9.4.</b> Les demandes doivent être adressées via le canal officiel de support, avec preuve d'achat et détails de la commande.</p>
+      </section>
+
+      <section class="clause" id="fr-10">
+        <h2><span class="num">10</span> Paiement, reçu et chargeback</h2>
+        <p><b>10.1.</b> Le client doit conserver la preuve de paiement et la présenter sur demande pour valider l'achat.</p>
+        <p><b>10.2.</b> Le défaut de présentation d'une preuve valide sur demande peut entraîner la suspension de l'accès jusqu'à régularisation.</p>
+        <p><b>10.3.</b> La fraude, les rétrofacturations abusives (chargeback) ou les contestations sans contact préalable avec le support peuvent entraîner un bannissement définitif et le blocage des licences et services.</p>
+        <p><b>10.4.</b> La boutique se réserve le droit de suspendre la livraison pendant l'examen de paiements signalés comme suspects.</p>
+      </section>
+
+      <section class="clause" id="fr-11">
+        <h2><span class="num">11</span> Sécurité, vérification et protection des données (LGPD)</h2>
+        <p><b>11.1.</b> Pour la prévention de la fraude et la sécurité, nous pouvons demander uniquement les informations strictement nécessaires à la validation de l'achat, comme la preuve de paiement, les coordonnées et, lorsque cela est indispensable, une pièce d'identité.</p>
+        <p><b>11.2.</b> Nous ne demandons jamais vos mots de passe personnels ni l'accès à votre compte. N'envoyez jamais ces données.</p>
+        <p><b>11.3.</b> Les données éventuellement fournies seront traitées exclusivement pour la sécurité, la vérification de l'achat, le support et le respect des obligations légales, conformément à la LGPD, avec des mesures de protection raisonnables et un accès restreint au personnel autorisé.</p>
+        <p><b>11.4.</b> Le client peut demander la suppression des données inutiles via les canaux officiels, sous réserve des obligations légales de conservation.</p>
+      </section>
+
+      <section class="clause" id="fr-12">
+        <h2><span class="num">12</span> Antifraude, refus et suspension</h2>
+        <p><b>12.1.</b> En cas de suspicion de fraude, d'informations incohérentes, de tentative de contournement des systèmes de sécurité, de partage irrégulier, de chargeback abusif ou de non-respect des présentes Conditions, Not Found peut refuser la vente, suspendre ou mettre fin à l'accès, sans préjudice d'autres mesures applicables.</p>
+        <p><b>12.2.</b> La suspension préventive peut intervenir jusqu'à ce que la situation soit dûment clarifiée.</p>
+      </section>
+
+      <section class="clause" id="fr-13">
+        <h2><span class="num">13</span> Discord et canaux officiels</h2>
+        <p><b>13.1.</b> Le client doit respecter les règles du serveur Discord officiel et les directives de la plateforme Discord elle-même.</p>
+        <p><b>13.2.</b> Le non-respect peut entraîner un avertissement, un mute, une suspension ou une exclusion du serveur et/ou de l'accès aux produits, selon la gravité.</p>
+        <p><b>13.3.</b> Aucun membre autorisé de l'équipe ne demandera de paiements ou d'informations via des contacts non officiels. Méfiez-vous des messages privés de tiers se faisant passer pour Not Found.</p>
+      </section>
+
+      <section class="clause" id="fr-14">
+        <h2><span class="num">14</span> Responsabilité du client et limitations</h2>
+        <p><b>14.1.</b> Le client est responsable de l'utilisation du produit et de ses propres actions après la livraison/installation, s'engageant à respecter la législation applicable et les conditions des tiers.</p>
+        <p><b>14.2.</b> Not Found n'est pas responsable des conséquences liées à un usage inapproprié, contraire aux instructions fournies, ni des sanctions imposées par des tiers en raison des actions du client.</p>
+        <p><b>14.3.</b> Le produit est fourni « en l'état », avec les fonctionnalités décrites au moment de l'achat, sans garantie d'absence d'erreurs ou de compatibilité avec tous les scénarios possibles.</p>
+      </section>
+
+      <section class="clause" id="fr-15">
+        <h2><span class="num">15</span> Capacité juridique</h2>
+        <p><b>15.1.</b> Le client déclare avoir au moins 18 ans et la pleine capacité juridique de contracter.</p>
+        <p><b>15.2.</b> Les mineurs doivent effectuer l'achat uniquement avec l'autorisation et la supervision de leur représentant légal, qui assume la responsabilité de l'achat.</p>
+      </section>
+
+      <section class="clause" id="fr-16">
+        <h2><span class="num">16</span> Modifications des présentes conditions</h2>
+        <p><b>16.1.</b> Ces Conditions peuvent être mises à jour à tout moment pour refléter des changements du produit, de la boutique ou de la législation applicable.</p>
+        <p><b>16.2.</b> La version en vigueur sera toujours disponible sur cette page, avec la date de mise à jour. L'utilisation ou un nouvel achat après publication vaut acceptation de la version mise à jour.</p>
+        <p><b>16.3.</b> Les modifications ne s'appliquent pas rétroactivement de manière à porter atteinte à des droits acquis contrairement à la loi.</p>
+      </section>
+
+      <section class="clause" id="fr-17">
+        <h2><span class="num">17</span> Droit applicable</h2>
+        <p><b>17.1.</b> Ces Conditions sont régies par les lois de la République fédérative du Brésil.</p>
+        <p><b>17.2.</b> Les litiges seront analysés conformément à la législation applicable, en préservant la juridiction compétente du consommateur lorsque la loi l'exige.</p>
+      </section>
+
+      <section class="clause" id="fr-18">
+        <h2><span class="num">18</span> Contact et support</h2>
+        <p><b>18.1.</b> Le support est assuré exclusivement via les canaux officiels publiés par Not Found, principalement le serveur Discord officiel et les tickets de support.</p>
+        <p><b>18.2.</b> Lors de l'ouverture d'un ticket, décrivez le problème en détail, joignez captures d'écran/vidéos et la preuve d'achat sur demande.</p>
+      </section>
+
+      <div class="final">
+        <b>Important</b>
+        <p>En finalisant un achat, vous déclarez avoir lu, compris et accepté ces Conditions de Service. En cas de doute, contactez le support officiel <b>avant</b> de finaliser l'achat.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="lang-block" data-lang="ptpt">
+    <section class="hero">
+      <span class="eyebrow">Documento oficial • Versão 1.0</span>
+      <h1>Termos de Serviço</h1>
+      <p class="sub">Leia atentamente antes de adquirir qualquer produto da <b>Not Found</b>. Ao concluir uma compra, declara ter lido, compreendido e aceite todas as condições abaixo.</p>
+      <div class="meta">
+        <span class="chip">Loja: <b>Not Found</b></span>
+        <span class="chip">Última atualização: <b>15 de dezembro de 2026</b></span>
+        <span class="chip">Produtos: <b>digitais / licenças de utilização</b></span>
+      </div>
+    </section>
+
+    <section class="quick" aria-label="Avisos importantes">
+      <div class="quick-card danger">
+        <h3>Produto não reembolsável</h3>
+        <p>Em regra, <b>não há reembolso</b> após a entrega/acesso. Só analisamos reembolsos quando existe um <b>bom motivo</b> (ex.: falha comprovada de entrega, defeito sem solução, cobrança duplicada ou direito legal).</p>
+        <a href="#ptpt-9">Ver política de reembolso ↓</a>
+      </div>
+      <div class="quick-card">
+        <h3>Dependências obrigatórias</h3>
+        <p>É <b>obrigatório descarregar e instalar todas as dependências</b> exigidas pelo produto, conforme as instruções oficiais. Sem elas, o cheat pode não funcionar.</p>
+      </div>
+      <div class="quick-card">
+        <h3>PC fraco / inferior a DDR4</h3>
+        <p>Em computadores fracos, com memória <b>inferior a DDR4</b> (como DDR3 ou mais antiga) e hardware desatualizado, o <b>desempenho pode ser fraco</b>.</p>
+      </div>
+      <div class="quick-card">
+        <h3>Windows modificado</h3>
+        <p>O cheat <b>pode não abrir</b> ou apresentar falhas em <b>Windows modificados</b>, ISOs personalizadas ou builds alteradas.</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Índice">
+      <h2>Índice</h2>
+      <div class="toc-grid">
+        <a href="#ptpt-1"><span>01</span> Aceitação dos termos</a>
+        <a href="#ptpt-2"><span>02</span> Sobre a loja e o produto</a>
+        <a href="#ptpt-3"><span>03</span> Dependências obrigatórias</a>
+        <a href="#ptpt-4"><span>04</span> Requisitos de hardware e desempenho</a>
+        <a href="#ptpt-5"><span>05</span> Compatibilidade com o Windows</a>
+        <a href="#ptpt-6"><span>06</span> Entrega, instalação e acesso</a>
+        <a href="#ptpt-7"><span>07</span> Licença e restrições de utilização</a>
+        <a href="#ptpt-8"><span>08</span> Atualizações, manutenção e suporte</a>
+        <a href="#ptpt-9"><span>09</span> Política de reembolso e cancelamento</a>
+        <a href="#ptpt-10"><span>10</span> Pagamento, comprovativo e chargeback</a>
+        <a href="#ptpt-11"><span>11</span> Segurança, verificação e proteção de dados (LGPD)</a>
+        <a href="#ptpt-12"><span>12</span> Antifraude, recusa e suspensão</a>
+        <a href="#ptpt-13"><span>13</span> Discord e canais oficiais</a>
+        <a href="#ptpt-14"><span>14</span> Responsabilidade do cliente e limitações</a>
+        <a href="#ptpt-15"><span>15</span> Capacidade legal</a>
+        <a href="#ptpt-16"><span>16</span> Alterações destes termos</a>
+        <a href="#ptpt-17"><span>17</span> Legislação aplicável</a>
+        <a href="#ptpt-18"><span>18</span> Contacto e suporte</a>
+      </div>
+    </nav>
+
+    <article class="content">
+      <section class="clause" id="ptpt-1">
+        <h2><span class="num">01</span> Aceitação dos termos</h2>
+        <p><b>1.1.</b> A compra, o acesso ou a utilização de qualquer produto da Not Found implica a aceitação integral destes Termos de Serviço.</p>
+        <p><b>1.2.</b> Caso não concorde com alguma condição, não finalize a compra nem utilize o produto.</p>
+        <p><b>1.3.</b> Estes Termos aplicam-se à loja, ao servidor oficial no Discord e aos canais oficiais de atendimento da Not Found.</p>
+      </section>
+
+      <section class="clause" id="ptpt-2">
+        <h2><span class="num">02</span> Sobre a loja e o produto</h2>
+        <p><b>2.1.</b> A Not Found disponibiliza produtos digitais e licenças de utilização de software (incluindo o cheat/loader NTFD), entregues por meios digitais.</p>
+        <p><b>2.2.</b> O produto é licenciado para uso pessoal; não há transferência de propriedade do código-fonte, da marca ou de quaisquer direitos além da licença de utilização prevista nestes Termos.</p>
+        <p><b>2.3.</b> Descrições, imagens e funcionalidades podem ser atualizadas para refletir melhorias, correções e alterações no produto.</p>
+        <p><b>2.4.</b> A Not Found não é afiliada, associada ou apoiada pela Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord ou Microsoft.</p>
+      </section>
+
+      <section class="clause" id="ptpt-3">
+        <h2><span class="num">03</span> Dependências obrigatórias</h2>
+        <p><b>3.1.</b> <b>É obrigatório descarregar e instalar todas as dependências exigidas pelo produto</b>, conforme as instruções oficiais fornecidas pela equipa (incluindo redistribuíveis, bibliotecas, runtimes e ferramentas indicadas no guia de instalação).</p>
+        <p><b>3.2.</b> O cliente deve descarregar as dependências apenas de fontes oficiais indicadas pela equipa, mantê-las atualizadas e não remover, bloquear ou modificar os seus ficheiros.</p>
+        <p><b>3.3.</b> A não instalação, remoção, bloqueio por antivírus/políticas do sistema ou utilização de versões incompatíveis das dependências pode impedir o funcionamento do cheat.</p>
+        <p><b>3.4.</b> Falhas decorrentes da falta de dependências ou de configuração incorreta são da responsabilidade do cliente e não dão direito a reembolso.</p>
+      </section>
+
+      <section class="clause" id="ptpt-4">
+        <h2><span class="num">04</span> Requisitos de hardware e desempenho</h2>
+        <p><b>4.1.</b> O produto foi concebido para computadores com hardware compatível e atualizado.</p>
+        <p><b>4.2.</b> Em <b>computadores fracos ou antigos</b> — especialmente com <b>memória RAM inferior a DDR4</b> (como DDR3 ou anterior), processadores desatualizados ou placas gráficas antigas — o <b>desempenho pode ser fraco</b>, com quebras de FPS, bloqueios, lentidão ou instabilidade.</p>
+        <p><b>4.3.</b> Não existe garantia de desempenho mínimo, taxa de fotogramas ou funcionamento sem perda de desempenho em máquinas abaixo dos requisitos recomendados.</p>
+        <p><b>4.4.</b> O cliente deve verificar os seus requisitos antes da compra. Desempenho fraco num PC fraco não é considerado defeito do produto e não dá direito a reembolso.</p>
+      </section>
+
+      <section class="clause" id="ptpt-5">
+        <h2><span class="num">05</span> Compatibilidade com o Windows</h2>
+        <p><b>5.1.</b> A compatibilidade destina-se a versões originais e atualizadas do <b>Windows 10/11 de 64 bits</b>, de acordo com os requisitos indicados pela equipa.</p>
+        <p><b>5.2.</b> O cheat <b>pode não abrir</b>, fechar-se sozinho ou funcionar apenas parcialmente em <b>Windows modificados</b> — incluindo ISOs alteradas, builds personalizadas, sistemas “lite”/debloat, ajustes do registo, patches de kernel ou modificações não oficiais.</p>
+        <p><b>5.3.</b> Não nos responsabilizamos por incompatibilidades causadas por modificações no sistema operativo.</p>
+        <p><b>5.4.</b> Recomendamos a utilização de Windows original e atualizado. Problemas com Windows modificado não são considerados defeito do produto e não dão direito a reembolso.</p>
+      </section>
+
+      <section class="clause" id="ptpt-6">
+        <h2><span class="num">06</span> Entrega, instalação e acesso</h2>
+        <p><b>6.1.</b> A entrega é digital e ocorre após a confirmação do pagamento, pelos meios oficiais da loja (painel, ticket ou instruções da equipa).</p>
+        <p><b>6.2.</b> Pode ser necessária a instalação e configuração do produto e das dependências. Quando aplicável, o suporte poderá orientar o processo, incluindo acesso remoto devidamente autorizado pelo cliente.</p>
+        <p><b>6.3.</b> O cliente deve fornecer informações de contacto corretas e acompanhar o ticket. Atrasos causados por dados incorretos ou falta de resposta do cliente não são da responsabilidade da loja.</p>
+        <p><b>6.4.</b> Nunca forneça palavras-passe pessoais por mensagem privada. Ferramentas de acesso remoto devem ser utilizadas apenas sob orientação da equipa e com autorização do cliente.</p>
+      </section>
+
+      <section class="clause" id="ptpt-7">
+        <h2><span class="num">07</span> Licença e restrições de utilização</h2>
+        <p><b>7.1.</b> A licença é pessoal, limitada, intransferível e revogável, válida enquanto o projeto e os serviços relacionados estiverem disponíveis.</p>
+        <p><b>7.2.</b> Quando o produto for anunciado como “vitalício” ou “lifetime”, tal significa acesso enquanto o projeto e os serviços relacionados permanecerem ativos — não constitui garantia de manutenção ou disponibilidade por prazo indeterminado caso o projeto seja encerrado.</p>
+        <p><b>7.3.</b> É proibido:</p>
+        <ul>
+          <li>revender, alugar, partilhar ou redistribuir o produto;</li>
+          <li>partilhar contas, ficheiros, chaves ou credenciais de acesso;</li>
+          <li>contornar licenças, proteções ou sistemas antifraude;</li>
+          <li>realizar engenharia inversa para redistribuição ou comercialização;</li>
+          <li>utilizar o produto para atividades ilegais ou que violem estes Termos.</li>
+        </ul>
+        <p><b>7.4.</b> O incumprimento autoriza a suspensão ou o cancelamento do acesso, sem reembolso, sem prejuízo de outras medidas cabíveis.</p>
+      </section>
+
+      <section class="clause" id="ptpt-8">
+        <h2><span class="num">08</span> Atualizações, manutenção e suporte</h2>
+        <p><b>8.1.</b> As atualizações e o suporte são fornecidos conforme a disponibilidade da equipa, sem garantia de periodicidade ou prazo específico.</p>
+        <p><b>8.2.</b> Períodos de manutenção, instabilidade, alterações em jogos/plataformas ou necessidade de atualização não geram direito automático a reembolso.</p>
+        <p><b>8.3.</b> O suporte oficial é prestado exclusivamente pelos canais oficiais da Not Found, prioritariamente no servidor oficial do Discord.</p>
+      </section>
+
+      <section class="clause" id="ptpt-9">
+        <h2><span class="num">09</span> Política de reembolso e cancelamento</h2>
+        <div class="warn-box red"><b>Aviso importante:</b> por se tratar de um produto digital de acesso imediato, o produto é, em regra, <b>não reembolsável</b> após a entrega e/ou acesso. A análise de reembolso só ocorre quando existir um <b>bom motivo</b>.</div>
+        <p><b>9.1.</b> Poderemos analisar o pedido de reembolso quando existir um bom motivo comprovado, como:</p>
+        <ul>
+          <li>cobrança duplicada;</li>
+          <li>pagamento aprovado sem entrega do produto após tentativa de suporte;</li>
+          <li>defeito técnico grave que o suporte não consiga resolver;</li>
+          <li>erro evidente da loja na entrega;</li>
+          <li>situações garantidas pela legislação aplicável.</li>
+        </ul>
+        <p><b>9.2.</b> Não são considerados bons motivos para reembolso, entre outros:</p>
+        <ul>
+          <li>incompatibilidade do computador do cliente, incluindo PC fraco ou memória inferior a DDR4;</li>
+          <li>falta de instalação das dependências obrigatórias;</li>
+          <li>utilização de Windows modificado;</li>
+          <li>desempenho abaixo do esperado;</li>
+          <li>desistência ou arrependimento após o acesso ao produto;</li>
+          <li>utilização incorreta ou incumprimento destes Termos;</li>
+          <li>sanções ou banimentos aplicados por terceiros;</li>
+          <li>alterações em plataformas ou jogos após a compra.</li>
+        </ul>
+        <p><b>9.3.</b> Em qualquer caso, os direitos previstos na lei permanecem salvaguardados.</p>
+        <p><b>9.4.</b> Os pedidos devem ser efetuados através do canal oficial de suporte, com comprovativo e dados da compra.</p>
+      </section>
+
+      <section class="clause" id="ptpt-10">
+        <h2><span class="num">10</span> Pagamento, comprovativo e chargeback</h2>
+        <p><b>10.1.</b> O cliente deve guardar o comprovativo de pagamento e apresentá-lo quando solicitado para validação da compra.</p>
+        <p><b>10.2.</b> A não apresentação de um comprovativo válido quando solicitado pode resultar na suspensão do acesso até regularização.</p>
+        <p><b>10.3.</b> Fraudes, estornos indevidos (chargeback) ou contestação sem contacto prévio com o suporte podem resultar em banimento permanente e bloqueio de licenças e serviços.</p>
+        <p><b>10.4.</b> A loja reserva-se o direito de suspender a entrega enquanto investiga pagamentos sinalizados como suspeitos.</p>
+      </section>
+
+      <section class="clause" id="ptpt-11">
+        <h2><span class="num">11</span> Segurança, verificação e proteção de dados (LGPD)</h2>
+        <p><b>11.1.</b> Para prevenção de fraudes e segurança, poderemos solicitar apenas as informações estritamente necessárias para validar a compra, como comprovativo de pagamento, dados de contacto e, quando indispensável, documento de identificação.</p>
+        <p><b>11.2.</b> Não solicitamos palavras-passe pessoais nem acesso à sua conta. Nunca envie esses dados.</p>
+        <p><b>11.3.</b> Os dados eventualmente fornecidos serão tratados exclusivamente para segurança, verificação de compra, atendimento e cumprimento de obrigações legais, em conformidade com a LGPD, adotando medidas razoáveis de proteção e restringindo o acesso à equipa autorizada.</p>
+        <p><b>11.4.</b> O cliente pode solicitar a eliminação de dados desnecessários pelos canais oficiais, ressalvadas as obrigações legais de conservação.</p>
+      </section>
+
+      <section class="clause" id="ptpt-12">
+        <h2><span class="num">12</span> Antifraude, recusa e suspensão</h2>
+        <p><b>12.1.</b> Em caso de suspeita de fraude, dados inconsistentes, tentativa de contornar sistemas de segurança, partilha irregular, chargeback indevido ou incumprimento destes Termos, a Not Found poderá recusar a venda, suspender ou encerrar o acesso, sem prejuízo de outras medidas cabíveis.</p>
+        <p><b>12.2.</b> A suspensão preventiva pode ocorrer até que a situação seja devidamente esclarecida.</p>
+      </section>
+
+      <section class="clause" id="ptpt-13">
+        <h2><span class="num">13</span> Discord e canais oficiais</h2>
+        <p><b>13.1.</b> O cliente deve respeitar as regras do servidor oficial no Discord e as diretrizes da própria plataforma Discord.</p>
+        <p><b>13.2.</b> O incumprimento pode resultar em advertência, mute, suspensão ou remoção do servidor e/ou do acesso aos produtos, conforme a gravidade.</p>
+        <p><b>13.3.</b> Nenhum membro autorizado da equipa solicitará pagamentos ou informações através de contactos não oficiais. Desconfie de mensagens privadas de terceiros que se façam passar pela Not Found.</p>
+      </section>
+
+      <section class="clause" id="ptpt-14">
+        <h2><span class="num">14</span> Responsabilidade do cliente e limitações</h2>
+        <p><b>14.1.</b> O cliente é responsável pela utilização do produto e pelas suas próprias ações após a entrega/instalação, comprometendo-se a cumprir a legislação aplicável e os termos de terceiros.</p>
+        <p><b>14.2.</b> A Not Found não se responsabiliza por consequências decorrentes de utilização inadequada, contrária às orientações fornecidas, ou por sanções aplicadas por terceiros em razão das ações do cliente.</p>
+        <p><b>14.3.</b> O produto é fornecido “tal como está”, com os recursos descritos no momento da compra, sem garantia de ausência de falhas ou compatibilidade com todas as situações possíveis.</p>
+      </section>
+
+      <section class="clause" id="ptpt-15">
+        <h2><span class="num">15</span> Capacidade legal</h2>
+        <p><b>15.1.</b> O cliente declara ter pelo menos 18 anos e capacidade civil plena para contratar.</p>
+        <p><b>15.2.</b> Menores de idade devem realizar a compra apenas com autorização e supervisão de responsável legal, que assume a responsabilidade pela compra.</p>
+      </section>
+
+      <section class="clause" id="ptpt-16">
+        <h2><span class="num">16</span> Alterações destes termos</h2>
+        <p><b>16.1.</b> Estes Termos podem ser atualizados a qualquer momento para refletir alterações no produto, na loja ou na legislação aplicável.</p>
+        <p><b>16.2.</b> A versão em vigor estará sempre nesta página, com a data de atualização. A utilização ou nova compra após a publicação implica a aceitação da versão atualizada.</p>
+        <p><b>16.3.</b> As alterações não retroagem de forma a prejudicar direitos adquiridos em contrário à lei.</p>
+      </section>
+
+      <section class="clause" id="ptpt-17">
+        <h2><span class="num">17</span> Legislação aplicável</h2>
+        <p><b>17.1.</b> Estes Termos regem-se pelas leis da República Federativa do Brasil.</p>
+        <p><b>17.2.</b> Eventuais litígios serão analisados nos termos da legislação aplicável, salvaguardando o tribunal competente do consumidor quando a lei assim o exigir.</p>
+      </section>
+
+      <section class="clause" id="ptpt-18">
+        <h2><span class="num">18</span> Contacto e suporte</h2>
+        <p><b>18.1.</b> O atendimento ocorre exclusivamente através dos canais oficiais divulgados pela Not Found, prioritariamente no servidor oficial do Discord e nos tickets de suporte.</p>
+        <p><b>18.2.</b> Ao abrir um ticket, descreva o problema com detalhe, envie capturas de ecrã/vídeos e o comprovativo de compra quando solicitado.</p>
+      </section>
+
+      <div class="final">
+        <b>Importante</b>
+        <p>Ao concluir uma compra, declara ter lido, compreendido e concordado com estes Termos de Serviço. Em caso de dúvida, contacte o suporte oficial <b>antes</b> de finalizar a compra.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="lang-block" data-lang="zh">
+    <section class="hero">
+      <span class="eyebrow">官方文件 • 版本 1.0</span>
+      <h1>服务条款</h1>
+      <p class="sub">在购买 <b>Not Found</b> 的任何产品之前，请仔细阅读。完成购买即表示您已阅读、理解并同意以下全部条件。</p>
+      <div class="meta">
+        <span class="chip">商店：<b>Not Found</b></span>
+        <span class="chip">最后更新：<b>2026年12月15日</b></span>
+        <span class="chip">产品：<b>数字商品 / 使用许可</b></span>
+      </div>
+    </section>
+
+    <section class="quick" aria-label="重要提示">
+      <div class="quick-card danger">
+        <h3>产品不予退款</h3>
+        <p>原则上，产品交付和/或开放访问后<b>不予退款</b>。仅在存在<b>正当理由</b>时才会审核退款（如：经证实的交付失败、无法解决的缺陷、重复扣款或法定权利）。</p>
+        <a href="#zh-9">查看退款政策 ↓</a>
+      </div>
+      <div class="quick-card">
+        <h3>必须安装依赖项</h3>
+        <p><b>必须按照官方说明下载并安装产品要求的全部依赖项</b>。否则，作弊程序可能无法运行。</p>
+      </div>
+      <div class="quick-card">
+        <h3>低配电脑 / 低于 DDR4</h3>
+        <p>在低配或老旧电脑上，尤其是内存<b>低于 DDR4</b>（如 DDR3 或更早）及硬件陈旧时，<b>性能可能很差</b>。</p>
+      </div>
+      <div class="quick-card">
+        <h3>修改版 Windows</h3>
+        <p>作弊程序在<b>修改版 Windows</b>、定制 ISO 或更改过的系统版本上<b>可能无法打开</b>或出现异常。</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="目录">
+      <h2>目录</h2>
+      <div class="toc-grid">
+        <a href="#zh-1"><span>01</span> 条款接受</a>
+        <a href="#zh-2"><span>02</span> 关于店铺与产品</a>
+        <a href="#zh-3"><span>03</span> 必须安装的依赖项</a>
+        <a href="#zh-4"><span>04</span> 硬件要求与性能</a>
+        <a href="#zh-5"><span>05</span> Windows 兼容性</a>
+        <a href="#zh-6"><span>06</span> 交付、安装与访问</a>
+        <a href="#zh-7"><span>07</span> 许可与使用限制</a>
+        <a href="#zh-8"><span>08</span> 更新、维护与支持</a>
+        <a href="#zh-9"><span>09</span> 退款与取消政策</a>
+        <a href="#zh-10"><span>10</span> 付款、凭证与拒付</a>
+        <a href="#zh-11"><span>11</span> 安全、验证与数据保护 (LGPD)</a>
+        <a href="#zh-12"><span>12</span> 反欺诈、拒绝与暂停</a>
+        <a href="#zh-13"><span>13</span> Discord 与官方渠道</a>
+        <a href="#zh-14"><span>14</span> 客户责任与限制</a>
+        <a href="#zh-15"><span>15</span> 法律行为能力</a>
+        <a href="#zh-16"><span>16</span> 条款变更</a>
+        <a href="#zh-17"><span>17</span> 适用法律</a>
+        <a href="#zh-18"><span>18</span> 联系与支持</a>
+      </div>
+    </nav>
+
+    <article class="content">
+      <section class="clause" id="zh-1">
+        <h2><span class="num">01</span> 条款接受</h2>
+        <p><b>1.1.</b> 购买、访问或使用 Not Found 的任何产品即表示完全接受本服务条款。</p>
+        <p><b>1.2.</b> 如不同意任何条件，请勿完成购买或使用产品。</p>
+        <p><b>1.3.</b> 本条款适用于店铺、官方 Discord 服务器及 Not Found 的官方支持渠道。</p>
+      </section>
+
+      <section class="clause" id="zh-2">
+        <h2><span class="num">02</span> 关于店铺与产品</h2>
+        <p><b>2.1.</b> Not Found 提供数字产品及软件使用许可（包括 NTFD 作弊程序/加载器），以数字方式交付。</p>
+        <p><b>2.2.</b> 产品仅授权个人使用，不转让源代码、品牌或本条款规定使用许可之外的任何权利的所有权。</p>
+        <p><b>2.3.</b> 产品描述、图片及功能可能更新，以反映改进、修复及产品变更。</p>
+        <p><b>2.4.</b> Not Found 与 Rockstar Games、Take-Two Interactive、Cfx.re/FiveM、Discord 或 Microsoft 无关联、合作或背书关系。</p>
+      </section>
+
+      <section class="clause" id="zh-3">
+        <h2><span class="num">03</span> 必须安装的依赖项</h2>
+        <p><b>3.1.</b> <b>必须按照团队提供的官方说明下载并安装产品要求的全部依赖项</b>（包括安装指南中列出的可再发行组件、库、运行时及工具）。</p>
+        <p><b>3.2.</b> 客户只能从团队指定的官方来源下载依赖项，保持其更新，不得删除、阻止或修改其文件。</p>
+        <p><b>3.3.</b> 未安装依赖项、被杀毒软件或系统策略拦截，或使用不兼容版本，可能导致作弊程序无法运行。</p>
+        <p><b>3.4.</b> 因缺少依赖项或配置错误造成的故障由客户自行负责，不予退款。</p>
+      </section>
+
+      <section class="clause" id="zh-4">
+        <h2><span class="num">04</span> 硬件要求与性能</h2>
+        <p><b>4.1.</b> 本产品面向硬件兼容且已更新的电脑设计。</p>
+        <p><b>4.2.</b> 在<b>低配或老旧电脑</b>上——尤其是<b>内存低于 DDR4</b>（如 DDR3 或更早）、处理器或显卡陈旧时——<b>性能可能较差</b>，出现掉帧、卡顿、迟缓或不稳定。</p>
+        <p><b>4.3.</b> 对于低于推荐要求的设备，不保证最低性能、帧率或无性能损失的运行。</p>
+        <p><b>4.4.</b> 客户应在购买前确认自身配置要求。低配电脑性能不佳不视为产品缺陷，不予退款。</p>
+      </section>
+
+      <section class="clause" id="zh-5">
+        <h2><span class="num">05</span> Windows 兼容性</h2>
+        <p><b>5.1.</b> 兼容性针对原版且已更新的 <b>64 位 Windows 10/11</b>，具体以团队提供的要求为准。</p>
+        <p><b>5.2.</b> 作弊程序在<b>修改版 Windows</b> 上<b>可能无法打开</b>、自行关闭或仅部分功能可用——包括修改过的 ISO、定制系统版本、“精简”/debloat 系统、注册表调整、内核补丁或非官方修改。</p>
+        <p><b>5.3.</b> 我们对操作系统修改导致的不兼容不承担责任。</p>
+        <p><b>5.4.</b> 建议使用原版并保持更新的 Windows。修改版 Windows 导致的问题不视为产品缺陷，不予退款。</p>
+      </section>
+
+      <section class="clause" id="zh-6">
+        <h2><span class="num">06</span> 交付、安装与访问</h2>
+        <p><b>6.1.</b> 交付以数字方式进行，在确认付款后通过店铺官方渠道（面板、工单或团队说明）完成。</p>
+        <p><b>6.2.</b> 可能需要安装并配置产品及依赖项。适用时，支持团队可指导操作，包括在客户明确授权下进行远程协助。</p>
+        <p><b>6.3.</b> 客户须提供正确的联系方式并跟进工单。因信息错误或客户未回复造成的延误，店铺不承担责任。</p>
+        <p><b>6.4.</b> 切勿通过私信提供个人密码。远程协助工具只能在团队指导下并经客户授权后使用。</p>
+      </section>
+
+      <section class="clause" id="zh-7">
+        <h2><span class="num">07</span> 许可与使用限制</h2>
+        <p><b>7.1.</b> 许可为个人、有限、不可转让且可撤销，仅在项目及相关服务可用期间有效。</p>
+        <p><b>7.2.</b> 若产品宣传为“终身”或“lifetime”，指在项目及相关服务持续运营期间的访问权，并不保证项目终止后仍无限期维护或可用。</p>
+        <p><b>7.3.</b> 禁止：</p>
+        <ul>
+          <li>转售、出租、分享或再分发产品；</li>
+          <li>分享账号、文件、密钥或访问凭证；</li>
+          <li>绕过许可、保护或反欺诈系统；</li>
+          <li>为再分发或商业目的进行逆向工程；</li>
+          <li>将产品用于非法活动或违反本条款的行为。</li>
+        </ul>
+        <p><b>7.4.</b> 违反者将被暂停或终止访问，且不予退款，并保留采取其他措施的权利。</p>
+      </section>
+
+      <section class="clause" id="zh-8">
+        <h2><span class="num">08</span> 更新、维护与支持</h2>
+        <p><b>8.1.</b> 更新与支持视团队情况提供，不保证固定频率或具体期限。</p>
+        <p><b>8.2.</b> 维护、不稳定、游戏/平台变更或需要更新，不自动构成退款理由。</p>
+        <p><b>8.3.</b> 官方支持仅通过 Not Found 官方渠道提供，主要为官方 Discord 服务器。</p>
+      </section>
+
+      <section class="clause" id="zh-9">
+        <h2><span class="num">09</span> 退款与取消政策</h2>
+        <div class="warn-box red"><b>重要提示：</b>由于本产品为访问即生效的数字商品，原则上产品在交付和/或开放访问后<b>不予退款</b>。仅在存在<b>正当理由</b>时才会审核退款。</div>
+        <p><b>9.1.</b> 存在经证实的正当理由时，我们可审核退款请求，例如：</p>
+        <ul>
+          <li>重复扣款；</li>
+          <li>付款已通过但在联系支持后仍未交付产品；</li>
+          <li>支持无法解决的严重技术缺陷；</li>
+          <li>店铺交付存在明显错误；</li>
+          <li>适用法律保障的情形。</li>
+        </ul>
+        <p><b>9.2.</b> 以下情况不视为正当退款理由（包括但不限于）：</p>
+        <ul>
+          <li>客户电脑不兼容，包括低配电脑或内存低于 DDR4；</li>
+          <li>未安装必须的依赖项；</li>
+          <li>使用修改版 Windows；</li>
+          <li>性能低于预期；</li>
+          <li>访问产品后反悔或改变主意；</li>
+          <li>使用不当或违反本条款；</li>
+          <li>第三方实施的处罚或封禁；</li>
+          <li>购买后平台或游戏发生变更。</li>
+        </ul>
+        <p><b>9.3.</b> 任何情况下，法律赋予的权利均不受影响。</p>
+        <p><b>9.4.</b> 退款申请须通过官方支持渠道提出，并附购买凭证及订单信息。</p>
+      </section>
+
+      <section class="clause" id="zh-10">
+        <h2><span class="num">10</span> 付款、凭证与拒付</h2>
+        <p><b>10.1.</b> 客户应妥善保存付款凭证，并在被要求时出示以验证购买。</p>
+        <p><b>10.2.</b> 被要求时无法提供有效凭证的，访问可能被暂停直至问题解决。</p>
+        <p><b>10.3.</b> 欺诈、不当拒付（chargeback）或未先联系支持即发起争议，可能导致永久封禁并冻结许可与服务。</p>
+        <p><b>10.4.</b> 店铺保留在调查可疑付款期间暂停交付的权利。</p>
+      </section>
+
+      <section class="clause" id="zh-11">
+        <h2><span class="num">11</span> 安全、验证与数据保护 (LGPD)</h2>
+        <p><b>11.1.</b> 为防止欺诈及保障安全，我们可能仅要求验证购买所严格必需的信息，如付款凭证、联系方式，以及在必要时提供身份证明文件。</p>
+        <p><b>11.2.</b> 我们不会索要个人密码或账号访问权限。切勿发送此类信息。</p>
+        <p><b>11.3.</b> 所提供的数据将仅用于安全、购买验证、支持和履行法定义务，符合巴西 LGPD 规定，并采取合理保护措施，仅限授权人员访问。</p>
+        <p><b>11.4.</b> 客户可通过官方渠道请求删除不必要的数据，但须遵守法定留存义务。</p>
+      </section>
+
+      <section class="clause" id="zh-12">
+        <h2><span class="num">12</span> 反欺诈、拒绝与暂停</h2>
+        <p><b>12.1.</b> 如发现疑似欺诈、信息不一致、试图绕过安全系统、违规分享、不当拒付或违反本条款，Not Found 可拒绝销售、暂停或终止访问，并保留采取其他措施的权利。</p>
+        <p><b>12.2.</b> 在情况澄清前，可能采取预防性暂停措施。</p>
+      </section>
+
+      <section class="clause" id="zh-13">
+        <h2><span class="num">13</span> Discord 与官方渠道</h2>
+        <p><b>13.1.</b> 客户应遵守官方 Discord 服务器规则及 Discord 平台自身准则。</p>
+        <p><b>13.2.</b> 违规可能导致警告、禁言、暂停或移出服务器和/或取消产品访问权限，视情节严重程度而定。</p>
+        <p><b>13.3.</b> 任何授权团队成员都不会通过非官方联系方式索要付款或信息。请警惕冒充 Not Found 的第三方私信。</p>
+      </section>
+
+      <section class="clause" id="zh-14">
+        <h2><span class="num">14</span> 客户责任与限制</h2>
+        <p><b>14.1.</b> 客户对交付/安装后使用产品及自身行为负责，并承诺遵守适用法律及第三方条款。</p>
+        <p><b>14.2.</b> Not Found 不对不当使用、违反说明使用或客户行为导致第三方处罚的后果承担责任。</p>
+        <p><b>14.3.</b> 产品按“现状”提供，包含购买时描述的功能，不保证无错误或兼容所有可能场景。</p>
+      </section>
+
+      <section class="clause" id="zh-15">
+        <h2><span class="num">15</span> 法律行为能力</h2>
+        <p><b>15.1.</b> 客户声明已年满 18 周岁并具有完全民事行为能力。</p>
+        <p><b>15.2.</b> 未成年人须在法定监护人授权和监督下购买，监护人承担购买责任。</p>
+      </section>
+
+      <section class="clause" id="zh-16">
+        <h2><span class="num">16</span> 条款变更</h2>
+        <p><b>16.1.</b> 我们可随时更新本条款，以反映产品、店铺或适用法律的变化。</p>
+        <p><b>16.2.</b> 当前版本将始终在本页面提供并注明更新日期。发布后继续使用或再次购买即表示同意更新后的版本。</p>
+        <p><b>16.3.</b> 变更不溯及既往地损害依法取得的权利。</p>
+      </section>
+
+      <section class="clause" id="zh-17">
+        <h2><span class="num">17</span> 适用法律</h2>
+        <p><b>17.1.</b> 本条款受巴西联邦共和国法律管辖。</p>
+        <p><b>17.2.</b> 任何争议将依据适用法律处理，在法律要求时保留消费者有管辖权的法院。</p>
+      </section>
+
+      <section class="clause" id="zh-18">
+        <h2><span class="num">18</span> 联系与支持</h2>
+        <p><b>18.1.</b> 支持仅通过 Not Found 公布的官方渠道提供，主要为官方 Discord 服务器及支持工单。</p>
+        <p><b>18.2.</b> 提交工单时，请详细描述问题，并按要求提供截图/视频及购买凭证。</p>
+      </section>
+
+      <div class="final">
+        <b>重要</b>
+        <p>完成购买即表示您已阅读、理解并同意本服务条款。如有疑问，请在完成购买前联系官方支持。</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="lang-block" data-lang="ja">
+    <section class="hero">
+      <span class="eyebrow">公式文書 • バージョン 1.0</span>
+      <h1>利用規約</h1>
+      <p class="sub"><b>Not Found</b> の製品をご購入いただく前に、必ずお読みください。購入を完了した時点で、以下のすべての条件を読み、理解し、同意したものとみなされます。</p>
+      <div class="meta">
+        <span class="chip">ストア：<b>Not Found</b></span>
+        <span class="chip">最終更新：<b>2026年12月15日</b></span>
+        <span class="chip">製品：<b>デジタル商品 / 使用ライセンス</b></span>
+      </div>
+    </section>
+
+    <section class="quick" aria-label="重要な注意事項">
+      <div class="quick-card danger">
+        <h3>返金不可の商品</h3>
+        <p>原則として、納品・アクセス提供後の<b>返金は行いません</b>。<b>正当な理由</b>がある場合に限り返金を検討します（例：納品失敗が証明された場合、サポートで解決できない不具合、二重請求、法的権利）。</p>
+        <a href="#ja-9">返金ポリシーを見る ↓</a>
+      </div>
+      <div class="quick-card">
+        <h3>依存関係のインストール必須</h3>
+        <p>公式の手順に従い、製品が必要とする<b>すべての依存関係をダウンロード・インストールすることが必須</b>です。これらがない場合、チートは動作しない可能性があります。</p>
+      </div>
+      <div class="quick-card">
+        <h3>低スペックPC / DDR4未満</h3>
+        <p>低スペックまたは古いPC、特にメモリが<b>DDR4未満</b>（DDR3以前など）や古いハードウェアの環境では、<b>パフォーマンスが低下する可能性があります</b>。</p>
+      </div>
+      <div class="quick-card">
+        <h3>改造版Windows</h3>
+        <p>チートは<b>改造版Windows</b>、カスタムISO、変更されたビルドでは<b>起動しない</b>、または不具合が発生する可能性があります。</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="目次">
+      <h2>目次</h2>
+      <div class="toc-grid">
+        <a href="#ja-1"><span>01</span> 規約への同意</a>
+        <a href="#ja-2"><span>02</span> ストアおよび製品について</a>
+        <a href="#ja-3"><span>03</span> 必須の依存関係</a>
+        <a href="#ja-4"><span>04</span> ハードウェア要件とパフォーマンス</a>
+        <a href="#ja-5"><span>05</span> Windows の互換性</a>
+        <a href="#ja-6"><span>06</span> 納品、インストール、アクセス</a>
+        <a href="#ja-7"><span>07</span> ライセンスと使用制限</a>
+        <a href="#ja-8"><span>08</span> アップデート、メンテナンス、サポート</a>
+        <a href="#ja-9"><span>09</span> 返金およびキャンセルポリシー</a>
+        <a href="#ja-10"><span>10</span> 支払い、領収書、チャージバック</a>
+        <a href="#ja-11"><span>11</span> セキュリティ、本人確認、データ保護（LGPD）</a>
+        <a href="#ja-12"><span>12</span> 不正防止、拒否、停止</a>
+        <a href="#ja-13"><span>13</span> Discord および公式窓口</a>
+        <a href="#ja-14"><span>14</span> 顧客の責任および免責</a>
+        <a href="#ja-15"><span>15</span> 法的能力</a>
+        <a href="#ja-16"><span>16</span> 規約の変更</a>
+        <a href="#ja-17"><span>17</span> 準拠法</a>
+        <a href="#ja-18"><span>18</span> お問い合わせとサポート</a>
+      </div>
+    </nav>
+
+    <article class="content">
+      <section class="clause" id="ja-1">
+        <h2><span class="num">01</span> 規約への同意</h2>
+        <p><b>1.1.</b> Not Found の製品を購入、アクセス、または使用した時点で、本利用規約に完全に同意したものとみなされます。</p>
+        <p><b>1.2.</b> いずれかの条件に同意できない場合は、購入を完了せず、製品を使用しないでください。</p>
+        <p><b>1.3.</b> 本規約は、ストア、公式 Discord サーバー、および Not Found の公式サポート窓口に適用されます。</p>
+      </section>
+
+      <section class="clause" id="ja-2">
+        <h2><span class="num">02</span> ストアおよび製品について</h2>
+        <p><b>2.1.</b> Not Found は、デジタル製品およびソフトウェア使用ライセンス（NTFD チート/ローダーを含む）をデジタル形式で提供します。</p>
+        <p><b>2.2.</b> 製品は個人利用向けにライセンスされ、ソースコード、ブランド、または本規約の使用ライセンス以外の権利の所有権は移転しません。</p>
+        <p><b>2.3.</b> 説明、画像、機能は、製品の改善、修正、変更を反映するために更新される場合があります。</p>
+        <p><b>2.4.</b> Not Found は Rockstar Games、Take-Two Interactive、Cfx.re/FiveM、Discord、Microsoft と提携、関連、または承認関係にありません。</p>
+      </section>
+
+      <section class="clause" id="ja-3">
+        <h2><span class="num">03</span> 必須の依存関係</h2>
+        <p><b>3.1.</b> チームが提供する公式手順に従い、<b>製品が必要とするすべての依存関係をダウンロード・インストールすることが必須</b>です（インストールガイドに記載された再配布可能パッケージ、ライブラリ、ランタイム、ツールを含む）。</p>
+        <p><b>3.2.</b> 顧客はチームが指定する公式配布元からのみ依存関係をダウンロードし、最新の状態を保ち、ファイルを削除、ブロック、変更してはなりません。</p>
+        <p><b>3.3.</b> 依存関係の未インストール、アンチウイルスやシステムポリシーによるブロック、非対応バージョンの使用は、チートが動作しない原因となる場合があります。</p>
+        <p><b>3.4.</b> 依存関係の不足や誤った設定による不具合は顧客の責任であり、返金の対象外です。</p>
+      </section>
+
+      <section class="clause" id="ja-4">
+        <h2><span class="num">04</span> ハードウェア要件とパフォーマンス</h2>
+        <p><b>4.1.</b> 本製品は、互換性のある最新のハードウェアを搭載したコンピューター向けに設計されています。</p>
+        <p><b>4.2.</b> <b>低スペックまたは古い PC</b>、特に<b>メモリが DDR4 未満</b>（DDR3 以前など）の場合や、古い CPU・GPU の環境では、FPS の低下、フリーズ、動作の遅延、不安定さなど、<b>パフォーマンスが低下する可能性があります</b>。</p>
+        <p><b>4.3.</b> 推奨要件を下回る環境での最低パフォーマンス、フレームレート、遅延のない動作は保証されません。</p>
+        <p><b>4.4.</b> 顧客は購入前にご自身の環境を確認してください。低スペック PC での性能不足は製品の不具合とはみなされず、返金の対象外です。</p>
+      </section>
+
+      <section class="clause" id="ja-5">
+        <h2><span class="num">05</span> Windows の互換性</h2>
+        <p><b>5.1.</b> 互換性は、チームが案内する要件に基づき、オリジナルで最新の <b>64 ビット Windows 10/11</b> を対象としています。</p>
+        <p><b>5.2.</b> チートは<b>改造版 Windows</b>（変更された ISO、カスタムビルド、「軽量」/debloat 系、レジストリ調整、カーネルパッチ、非公式の変更を含む）では、<b>起動しない</b>、勝手に終了する、一部のみ動作する可能性があります。</p>
+        <p><b>5.3.</b> OS の変更に起因する非互換性について、当方は責任を負いません。</p>
+        <p><b>5.4.</b> オリジナルで最新の Windows の使用を推奨します。改造版 Windows での問題は製品の不具合とはみなされず、返金の対象外です。</p>
+      </section>
+
+      <section class="clause" id="ja-6">
+        <h2><span class="num">06</span> 納品、インストール、アクセス</h2>
+        <p><b>6.1.</b> 納品はデジタル形式で、支払い確認後、ストアの公式手段（パネル、チケット、チームの案内）を通じて行われます。</p>
+        <p><b>6.2.</b> 製品および依存関係のインストール・設定が必要な場合があります。必要に応じて、顧客の許可を得たうえでリモートアクセスによるサポート案内を行うことがあります。</p>
+        <p><b>6.3.</b> 顧客は正確な連絡先情報を提供し、チケットを確認してください。誤った情報や顧客の無返答による遅延について、ストアは責任を負いません。</p>
+        <p><b>6.4.</b> 個人のパスワードを DM で伝えないでください。リモートアクセスツールは、チームの案内と顧客の許可がある場合にのみ使用してください。</p>
+      </section>
+
+      <section class="clause" id="ja-7">
+        <h2><span class="num">07</span> ライセンスと使用制限</h2>
+        <p><b>7.1.</b> ライセンスは個人的、限定的、譲渡不可、取消可能であり、プロジェクトおよび関連サービスが利用可能な間有効です。</p>
+        <p><b>7.2.</b> 製品が「永久」または「lifetime」と表記されている場合、プロジェクトおよび関連サービスが稼働している間のアクセス権を意味し、プロジェクト終了後も無期限に保守・利用できることを保証するものではありません。</p>
+        <p><b>7.3.</b> 以下の行為を禁止します：</p>
+        <ul>
+          <li>製品の転売、貸与、共有、再配布；</li>
+          <li>アカウント、ファイル、キー、認証情報の共有；</li>
+          <li>ライセンス、保護、不正防止システムの回避；</li>
+          <li>再配布や商用化を目的としたリバースエンジニアリング；</li>
+          <li>違法行為または本規約に反する製品の使用。</li>
+        </ul>
+        <p><b>7.4.</b> 違反があった場合、返金なしでアクセスを停止または終了でき、その他の措置を講じることがあります。</p>
+      </section>
+
+      <section class="clause" id="ja-8">
+        <h2><span class="num">08</span> アップデート、メンテナンス、サポート</h2>
+        <p><b>8.1.</b> アップデートとサポートはチームの対応可能状況に応じて提供され、頻度や期限は保証されません。</p>
+        <p><b>8.2.</b> メンテナンス、不安定な期間、ゲーム/プラットフォームの変更、アップデートの必要性は、自動的に返金理由となるものではありません。</p>
+        <p><b>8.3.</b> 公式サポートは Not Found の公式窓口（主に公式 Discord サーバー）でのみ提供されます。</p>
+      </section>
+
+      <section class="clause" id="ja-9">
+        <h2><span class="num">09</span> 返金およびキャンセルポリシー</h2>
+        <div class="warn-box red"><b>重要なお知らせ：</b>本製品は即時アクセス可能なデジタル商品であるため、原則として納品および/またはアクセス後の<b>返金は行いません</b>。返金の検討は、<b>正当な理由</b>がある場合にのみ行います。</div>
+        <p><b>9.1.</b> 以下のような、証明された正当な理由がある場合に返金申請を検討することがあります：</p>
+        <ul>
+          <li>二重請求；</li>
+          <li>サポートへの連絡後も製品が納品されないまま支払いが承認された場合；</li>
+          <li>サポートで解決できない重大な技術的欠陥；</li>
+          <li>ストアの納品上の明らかなミス；</li>
+          <li>適用法令により保証される場合。</li>
+        </ul>
+        <p><b>9.2.</b> 以下は正当な返金理由とはみなされません（例）：</p>
+        <ul>
+          <li>顧客の PC との非互換（低スペック PC や DDR4 未満のメモリを含む）；</li>
+          <li>必須依存関係の未インストール；</li>
+          <li>改造版 Windows の使用；</li>
+          <li>期待を下回るパフォーマンス；</li>
+          <li>製品アクセス後の辞退・後悔；</li>
+          <li>誤った使用や本規約違反；</li>
+          <li>第三者による処分や BAN；</li>
+          <li>購入後のプラットフォームやゲームの変更。</li>
+        </ul>
+        <p><b>9.3.</b> いかなる場合も、法律で定められた権利は保持されます。</p>
+        <p><b>9.4.</b> 申請は公式サポート窓口から、購入証明および購入情報を添えて行ってください。</p>
+      </section>
+
+      <section class="clause" id="ja-10">
+        <h2><span class="num">10</span> 支払い、領収書、チャージバック</h2>
+        <p><b>10.1.</b> 顧客は支払い証明を保管し、購入確認のために求められた際に提示する必要があります。</p>
+        <p><b>10.2.</b> 求められた際に有効な証明を提示できない場合、解決までアクセスが停止されることがあります。</p>
+        <p><b>10.3.</b> 不正、不当なチャージバック、サポートへの事前連絡なしの異議申し立ては、永久 BAN およびライセンス・サービスの停止につながる場合があります。</p>
+        <p><b>10.4.</b> ストアは、不審な支払いの調査中、納品を一時停止する権利を有します。</p>
+      </section>
+
+      <section class="clause" id="ja-11">
+        <h2><span class="num">11</span> セキュリティ、本人確認、データ保護（LGPD）</h2>
+        <p><b>11.1.</b> 不正防止および安全のため、購入確認に厳密に必要な情報（支払い証明、連絡先、必要な場合は身分証明書）のみを求めることがあります。</p>
+        <p><b>11.2.</b> パスワードやアカウントへのアクセスを求めることはありません。そのような情報は送信しないでください。</p>
+        <p><b>11.3.</b> 提供された情報は、セキュリティ、購入確認、サポート、法的義務の履行のみに使用し、ブラジル LGPD に従い、合理的な保護措置を講じ、許可されたスタッフのみがアクセスします。</p>
+        <p><b>11.4.</b> 顧客は公式窓口から不要なデータの削除を請求できます（法的な保存義務がある場合を除く）。</p>
+      </section>
+
+      <section class="clause" id="ja-12">
+        <h2><span class="num">12</span> 不正防止、拒否、停止</h2>
+        <p><b>12.1.</b> 不正の疑い、情報の不整合、セキュリティシステムの回避試行、不正な共有、不当なチャージバック、本規約違反がある場合、Not Found は販売を拒否し、アクセスを停止または終了することがあり、その他の措置を講じる場合もあります。</p>
+        <p><b>12.2.</b> 状況が明確になるまで、予防的に停止する場合があります。</p>
+      </section>
+
+      <section class="clause" id="ja-13">
+        <h2><span class="num">13</span> Discord および公式窓口</h2>
+        <p><b>13.1.</b> 顧客は公式 Discord サーバーのルールおよび Discord プラットフォーム自体のガイドラインを遵守する必要があります。</p>
+        <p><b>13.2.</b> 違反した場合、重大度に応じて警告、ミュート、停止、サーバーからの退出および/または製品アクセスの取消となることがあります。</p>
+        <p><b>13.3.</b> 許可されたチームメンバーが非公式な連絡先で支払いや情報を求めることはありません。Not Found を装う第三者からの DM に注意してください。</p>
+      </section>
+
+      <section class="clause" id="ja-14">
+        <h2><span class="num">14</span> 顧客の責任および免責</h2>
+        <p><b>14.1.</b> 顧客は納品/インストール後の製品の使用および自身の行為について責任を負い、適用法令および第三者の規約を遵守するものとします。</p>
+        <p><b>14.2.</b> Not Found は、不適切な使用、案内に反する使用、または顧客の行為により第三者から科された処分の結果について責任を負いません。</p>
+        <p><b>14.3.</b> 本製品は「現状有姿」で提供され、購入時に記載された機能を有しますが、エラーがないことやあらゆる環境での互換性は保証されません。</p>
+      </section>
+
+      <section class="clause" id="ja-15">
+        <h2><span class="num">15</span> 法的能力</h2>
+        <p><b>15.1.</b> 顧客は 18 歳以上であり、契約を締結する完全な法的能力を有することを表明します。</p>
+        <p><b>15.2.</b> 未成年者は法定代理人の同意と監督のもとでのみ購入でき、法定代理人が購入の責任を負います。</p>
+      </section>
+
+      <section class="clause" id="ja-16">
+        <h2><span class="num">16</span> 規約の変更</h2>
+        <p><b>16.1.</b> 本規約は、製品、ストア、または適用法令の変更を反映するため、いつでも更新される場合があります。</p>
+        <p><b>16.2.</b> 最新版は常に本ページに掲載され、更新日が表示されます。公開後の使用または再購入により、更新後の規約に同意したものとみなされます。</p>
+        <p><b>16.3.</b> 変更は、法律に反して取得した権利を遡及して侵害するものではありません。</p>
+      </section>
+
+      <section class="clause" id="ja-17">
+        <h2><span class="num">17</span> 準拠法</h2>
+        <p><b>17.1.</b> 本規約はブラジル連邦共和国の法律に準拠します。</p>
+        <p><b>17.2.</b> 紛争は適用法令に従って処理され、法律が要求する場合、消費者の管轄裁判所を保持します。</p>
+      </section>
+
+      <section class="clause" id="ja-18">
+        <h2><span class="num">18</span> お問い合わせとサポート</h2>
+        <p><b>18.1.</b> サポートは Not Found が公表する公式窓口（主に公式 Discord サーバーおよびサポートチケット）でのみ提供されます。</p>
+        <p><b>18.2.</b> チケットを開く際は、問題を詳しく説明し、スクリーンショット/動画、および求められた場合は購入証明を添付してください。</p>
+      </section>
+
+      <div class="final">
+        <b>重要</b>
+        <p>購入を完了した時点で、本利用規約を読み、理解し、同意したものとみなされます。ご不明な点がある場合は、購入完了前に公式サポートへお問い合わせください。</p>
+      </div>
+    </article>
+  </div>
+
 </main>
 
 <footer>
-  <div><b>NOT FOUND / NTFD</b> — Termos de Serviço • v1.0</div>
-  <div>Última atualização: 15/12/2026 • <a href="#top">Voltar ao topo ↑</a></div>
+  <div><b>Not Found</b> — <span id="footer-doc">Termos de Serviço • v1.0</span></div>
+  <div><span id="footer-updated">Última atualização: 15/12/2026</span> • <a href="#top" id="footer-top">Voltar ao topo ↑</a></div>
 </footer>
 
 <script>
   (function () {
-    var buttons = document.querySelectorAll('.lang-btn');
+    var META = {"pt":{"flag":"assets/flags/br.svg","label":"Português (Brasil)","htmlLang":"pt-BR","docTitle":"Termos de Serviço — Not Found","brandSub":"Termos de Serviço","footerDoc":"Termos de Serviço • v1.0","footerUpdated":"Última atualização: 15/12/2026","footerTop":"Voltar ao topo ↑"},"en":{"flag":"assets/flags/us.svg","label":"English","htmlLang":"en","docTitle":"Terms of Service — Not Found","brandSub":"Terms of Service","footerDoc":"Terms of Service • v1.0","footerUpdated":"Last updated: December 15, 2026","footerTop":"Back to top ↑"},"es":{"flag":"assets/flags/es.svg","label":"Español","htmlLang":"es","docTitle":"Términos de Servicio — Not Found","brandSub":"Términos de Servicio","footerDoc":"Términos de Servicio • v1.0","footerUpdated":"Última actualización: 15/12/2026","footerTop":"Volver arriba ↑"},"fr":{"flag":"assets/flags/fr.svg","label":"Français","htmlLang":"fr","docTitle":"Conditions de Service — Not Found","brandSub":"Conditions de Service","footerDoc":"Conditions de Service • v1.0","footerUpdated":"Dernière mise à jour : 15/12/2026","footerTop":"Retour en haut ↑"},"ptpt":{"flag":"assets/flags/pt.svg","label":"Português (Portugal)","htmlLang":"pt-PT","docTitle":"Termos de Serviço — Not Found","brandSub":"Termos de Serviço","footerDoc":"Termos de Serviço • v1.0","footerUpdated":"Última atualização: 15/12/2026","footerTop":"Voltar ao topo ↑"},"zh":{"flag":"assets/flags/cn.svg","label":"中文 (简体)","htmlLang":"zh-CN","docTitle":"服务条款 — Not Found","brandSub":"服务条款","footerDoc":"服务条款 • v1.0","footerUpdated":"最后更新：2026/12/15","footerTop":"返回顶部 ↑"},"ja":{"flag":"assets/flags/jp.svg","label":"日本語","htmlLang":"ja","docTitle":"利用規約 — Not Found","brandSub":"利用規約","footerDoc":"利用規約 • v1.0","footerUpdated":"最終更新：2026/12/15","footerTop":"トップへ戻る ↑"}};
+    var select = document.getElementById('lang-select');
+    var toggle = document.getElementById('lang-toggle');
+    var menu = document.getElementById('lang-menu');
+    var blocks = document.querySelectorAll('.lang-block');
+    var options = document.querySelectorAll('.lang-option');
     function setLang(lang) {
-      var isEn = lang === 'en';
-      document.documentElement.setAttribute('data-lang', isEn ? 'en' : 'pt');
-      document.documentElement.setAttribute('lang', isEn ? 'en' : 'pt-BR');
-      document.title = isEn ? 'Terms of Service — NOT FOUND / NTFD' : 'Termos de Serviço — NOT FOUND / NTFD';
-      buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+      if (!META[lang]) lang = 'pt';
+      var m = META[lang];
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', m.htmlLang);
+      document.title = m.docTitle;
+      document.getElementById('brand-sub').textContent = m.brandSub;
+      document.getElementById('footer-doc').textContent = m.footerDoc;
+      document.getElementById('footer-updated').textContent = m.footerUpdated;
+      document.getElementById('footer-top').textContent = m.footerTop;
+      document.getElementById('lang-flag').src = m.flag;
+      document.getElementById('lang-label').textContent = m.label;
+      blocks.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+      options.forEach(function (o) {
+        var on = o.getAttribute('data-lang') === lang;
+        o.classList.toggle('active', on);
+        o.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
       try { localStorage.setItem('ntfd-lang', lang); } catch (e) {}
     }
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    function closeMenu() {
+      select.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = select.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    options.forEach(function (o) {
+      o.addEventListener('click', function () {
+        setLang(o.getAttribute('data-lang'));
+        closeMenu();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!select.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeMenu();
     });
     var saved = null;
     try { saved = localStorage.getItem('ntfd-lang'); } catch (e) {}
-    if (saved === 'en') setLang('en');
+    var queryLang = null;
+    try { queryLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+    var initial = queryLang && META[queryLang] ? queryLang : (saved && META[saved] ? saved : 'pt');
+    setLang(initial);
   })();
 </script>
 </body>
