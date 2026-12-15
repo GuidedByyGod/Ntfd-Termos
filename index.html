@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="pt-BR" data-lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termos de Serviço — NOT FOUND / NTFD</title>
+  <meta name="description" content="Termos de Serviço da loja NOT FOUND (NTFD): dependências obrigatórias, requisitos de hardware, Windows modificado e política de reembolso.">
+  <link rel="icon" type="image/png" href="assets/n-mark.png">
+  <style>
+    :root {
+      --bg: #050506;
+      --bg-soft: #0c0c0f;
+      --card: #111114;
+      --card-2: #15151a;
+      --line: #232329;
+      --line-strong: #34343d;
+      --text: #f1f1f3;
+      --muted: #9b9ba6;
+      --dim: #6f6f7b;
+      --silver: #d4d4da;
+      --silver-2: #a6a6b0;
+      --warn: #e7e7ee;
+      --warn-bg: #141318;
+      --danger: #ff5d5d;
+      --danger-bg: #1c1112;
+      --danger-line: #4a2022;
+      --radius: 16px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 520px at 50% -140px, rgba(212,212,222,.14), transparent 65%),
+        linear-gradient(180deg, #08080a 0%, var(--bg) 360px);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #fff; text-decoration-color: #5a5a68; text-underline-offset: 3px; }
+    a:hover { text-decoration-color: #fff; }
+    .lang-en { display: none; }
+    html[data-lang="en"] .lang-en { display: revert; }
+    html[data-lang="en"] .lang-pt { display: none; }
+
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(6,6,8,.78);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .header-inner {
+      max-width: var(--max); margin: 0 auto; padding: 14px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: #fff; }
+    .brand img { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 0 12px rgba(255,255,255,.18)); }
+    .brand-name { font-weight: 800; letter-spacing: 3px; font-size: 15px; line-height: 1; }
+    .brand-name small { display: block; margin-top: 4px; font-size: 9px; letter-spacing: 4px; color: var(--muted); font-weight: 600; }
+    .lang-switch {
+      display: inline-flex; padding: 3px; gap: 2px;
+      background: #101013; border: 1px solid var(--line); border-radius: 999px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 12px; letter-spacing: 1px;
+      transition: .18s ease;
+    }
+    .lang-btn.active { background: #f1f1f3; color: #08080a; }
+    .lang-btn:not(.active):hover { color: #fff; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    .hero { padding: 58px 0 22px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 999px;
+      color: var(--silver); background: rgba(255,255,255,.03);
+      font-size: 11px; font-weight: 700; letter-spacing: 2.4px; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px #fff; }
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.02; letter-spacing: -2px; font-weight: 900;
+      background: linear-gradient(180deg, #ffffff 10%, #c9c9d2 55%, #8a8a96 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.sub { max-width: 760px; margin: 0; color: #bcbcc6; font-size: 17px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip {
+      padding: 6px 11px; border: 1px solid var(--line); border-radius: 9px;
+      background: rgba(255,255,255,.025); color: var(--muted); font-size: 12px; letter-spacing: .3px;
+    }
+    .chip b { color: #e9e9ee; font-weight: 600; }
+
+    .quick {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+      margin: 30px 0 8px;
+    }
+    .quick-card {
+      border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
+      position: relative; overflow: hidden;
+    }
+    .quick-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, #fff, #77777f);
+    }
+    .quick-card.danger { border-color: var(--danger-line); background: linear-gradient(180deg, rgba(255,93,93,.08), rgba(255,93,93,.02)); }
+    .quick-card.danger::before { background: linear-gradient(180deg, #ffd7d7, var(--danger)); }
+    .quick-card h3 { margin: 0 0 5px; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: #fff; }
+    .quick-card p { margin: 0; color: #b7b7c2; font-size: 14px; }
+    .quick-card a { font-size: 13px; color: #e6e6eb; font-weight: 600; display: inline-block; margin-top: 7px; }
+
+    .toc {
+      margin: 28px 0 34px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(255,255,255,.02);
+    }
+    .toc h2 { margin: 0 0 14px; font-size: 12px; letter-spacing: 2.4px; text-transform: uppercase; color: var(--muted); }
+    .toc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 16px; }
+    .toc a {
+      display: flex; gap: 9px; align-items: baseline; padding: 6px 0; text-decoration: none;
+      color: #c9c9d2; font-size: 13.5px; border-bottom: 1px solid transparent;
+    }
+    .toc a span { color: var(--dim); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 11px; min-width: 20px; }
+    .toc a:hover { color: #fff; }
+
+    article.content { padding-bottom: 30px; }
+    section.clause {
+      scroll-margin-top: 86px;
+      padding: 26px 28px; margin-bottom: 14px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.018), rgba(255,255,255,.006));
+    }
+    section.clause h2 {
+      display: flex; align-items: baseline; gap: 12px;
+      margin: 0 0 12px; font-size: 21px; line-height: 1.25; letter-spacing: -.3px; color: #fff;
+    }
+    section.clause h2 .num {
+      font-size: 12px; letter-spacing: 1px; font-weight: 800; color: #9a9aa5;
+      border: 1px solid var(--line-strong); border-radius: 7px; padding: 3px 7px; flex: 0 0 auto;
+    }
+    section.clause p { margin: 8px 0; color: #c6c6d0; font-size: 15px; }
+    section.clause p b, section.clause li b { color: #fff; }
+    section.clause ul { margin: 10px 0 4px; padding-left: 20px; color: #c6c6d0; font-size: 15px; }
+    section.clause li { margin: 6px 0; }
+    section.clause ol { margin: 10px 0 4px; padding-left: 20px; color: #c6c6d0; font-size: 15px; }
+    section.clause li::marker { color: #8a8a96; }
+    .warn-box {
+      margin: 14px 0 4px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid var(--line-strong); background: #0e0e12; color: #dcdce4; font-size: 14px;
+    }
+    .warn-box.red { border-color: var(--danger-line); background: var(--danger-bg); }
+    .warn-box.red b { color: #ffd4d4; }
+    .warn-box b { color: #fff; }
+    .inline-note { color: var(--muted); font-size: 13px; }
+
+    .final {
+      margin: 22px 0 10px; padding: 24px 26px; border-radius: var(--radius);
+      border: 1px solid #3b3b46;
+      background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+    }
+    .final b { display: block; font-size: 14px; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 6px; }
+    .final p { margin: 0; color: #c9c9d3; font-size: 14.5px; }
+
+    footer {
+      max-width: var(--max); margin: 28px auto 0; padding: 22px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      color: var(--dim); font-size: 12.5px;
+    }
+    footer b { color: #b9b9c4; letter-spacing: 1px; }
+
+    @media (max-width: 860px) {
+      .toc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .quick { grid-template-columns: 1fr; }
+      .toc-grid { grid-template-columns: 1fr; }
+      section.clause { padding: 20px 18px; }
+      .hero { padding-top: 38px; }
+      .brand-name { font-size: 13px; }
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      .site-header, .lang-switch, .quick, .toc { display: none !important; }
+      section.clause { border-color: #ccc; background: #fff; break-inside: avoid; }
+      section.clause p, section.clause ul, section.clause li, .warn-box, .final p { color: #111; }
+      h1 { color: #000; -webkit-text-fill-color: #000; }
+      .lang-pt, .lang-en { display: none !important; }
+      html[data-lang="pt"] .lang-pt { display: revert !important; }
+      html[data-lang="en"] .lang-en { display: revert !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="NOT FOUND — NTFD">
+      <img src="assets/n-mark.png" alt="">
+      <span class="brand-name">NOT FOUND<small>NTFD • TERMOS</small></span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button class="lang-btn active" data-lang="pt" type="button">PT</button>
+      <button class="lang-btn" data-lang="en" type="button">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- ============================ PORTUGUÊS ============================ -->
+  <div class="lang-pt">
+    <section class="hero">
+      <span class="eyebrow">Documento oficial • Versão 1.0</span>
+      <h1>Termos de Serviço</h1>
+      <p class="sub">Leia atentamente antes de adquirir qualquer produto da <b>NOT FOUND (NTFD)</b>. Ao concluir uma compra, você declara ter lido, compreendido e aceitado todas as condições abaixo.</p>
+      <div class="meta">
+        <span class="chip">Loja: <b>NOT FOUND (NTFD)</b></span>
+        <span class="chip">Última atualização: <b>15 de dezembro de 2026</b></span>
+        <span class="chip">Produtos: <b>digitais / licenças de uso</b></span>
+      </div>
+    </section>
+
+    <section class="quick" aria-label="Avisos importantes">
+      <div class="quick-card danger">
+        <h3>Produto não reembolsável</h3>
+        <p>Em regra, <b>não há reembolso</b> após a entrega/acesso. Só analisamos reembolso quando houver um <b>bom motivo</b> (ex.: falha comprovada de entrega, defeito sem solução, cobrança duplicada ou direito legal).</p>
+        <a href="#pt-9">Ver política de reembolso ↓</a>
+      </div>
+      <div class="quick-card">
+        <h3>Dependências obrigatórias</h3>
+        <p>É <b>obrigatório baixar e instalar todas as dependências</b> exigidas pelo produto, conforme as instruções oficiais. Sem elas, o cheat pode não funcionar.</p>
+      </div>
+      <div class="quick-card">
+        <h3>PC fraco / inferior a DDR4</h3>
+        <p>Em computadores fracos, com memória <b>inferior a DDR4</b> (como DDR3 ou mais antiga) e hardware defasado, o <b>desempenho pode ser ruim</b>.</p>
+      </div>
+      <div class="quick-card">
+        <h3>Windows modificado</h3>
+        <p>O cheat <b>pode não abrir</b> ou apresentar falhas em <b>Windows modificados</b>, ISOs customizadas ou builds alteradas.</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Índice">
+      <h2>Índice</h2>
+      <div class="toc-grid">
+        <a href="#pt-1"><span>01</span> Aceitação dos termos</a>
+        <a href="#pt-2"><span>02</span> Sobre a loja e o produto</a>
+        <a href="#pt-3"><span>03</span> Dependências obrigatórias</a>
+        <a href="#pt-4"><span>04</span> Requisitos de hardware e desempenho</a>
+        <a href="#pt-5"><span>05</span> Compatibilidade com o Windows</a>
+        <a href="#pt-6"><span>06</span> Entrega, instalação e acesso</a>
+        <a href="#pt-7"><span>07</span> Licença e restrições de uso</a>
+        <a href="#pt-8"><span>08</span> Atualizações, manutenção e suporte</a>
+        <a href="#pt-9"><span>09</span> Política de reembolso e cancelamento</a>
+        <a href="#pt-10"><span>10</span> Pagamento, comprovante e chargeback</a>
+        <a href="#pt-11"><span>11</span> Segurança, verificação e dados (LGPD)</a>
+        <a href="#pt-12"><span>12</span> Antifraude, recusa e suspensão</a>
+        <a href="#pt-13"><span>13</span> Discord e canais oficiais</a>
+        <a href="#pt-14"><span>14</span> Responsabilidade do cliente</a>
+        <a href="#pt-15"><span>15</span> Capacidade legal</a>
+        <a href="#pt-16"><span>16</span> Alterações destes termos</a>
+        <a href="#pt-17"><span>17</span> Legislação aplicável</a>
+        <a href="#pt-18"><span>18</span> Contato e suporte</a>
+      </div>
+    </nav>
+
+    <article class="content">
+      <section class="clause" id="pt-1">
+        <h2><span class="num">01</span> Aceitação dos termos</h2>
+        <p><b>1.1.</b> A compra, o acesso ou o uso de qualquer produto da NOT FOUND (NTFD) implica a aceitação integral destes Termos de Serviço.</p>
+        <p><b>1.2.</b> Caso não concorde com qualquer condição, não finalize a compra e não utilize o produto.</p>
+        <p><b>1.3.</b> Estes Termos aplicam-se à loja, ao servidor oficial no Discord e aos canais oficiais de atendimento da NOT FOUND (NTFD).</p>
+      </section>
+
+      <section class="clause" id="pt-2">
+        <h2><span class="num">02</span> Sobre a loja e o produto</h2>
+        <p><b>2.1.</b> A NOT FOUND (NTFD) disponibiliza produtos digitais e licenças de uso de software (incluindo o cheat/loader NTFD), entregues por meio digital.</p>
+        <p><b>2.2.</b> O produto é licenciado para uso pessoal; não há transferência de propriedade do código-fonte, da marca ou de qualquer direito além da licença de uso prevista nestes Termos.</p>
+        <p><b>2.3.</b> Descrições, imagens e funcionalidades podem ser atualizadas para refletir melhorias, correções e mudanças no produto.</p>
+        <p><b>2.4.</b> A NOT FOUND (NTFD) não é afiliada, associada ou endossada pela Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord ou Microsoft.</p>
+      </section>
+
+      <section class="clause" id="pt-3">
+        <h2><span class="num">03</span> Dependências obrigatórias</h2>
+        <p><b>3.1.</b> <b>É obrigatório baixar e instalar todas as dependências exigidas pelo produto</b>, conforme as instruções oficiais fornecidas pela equipe (incluindo redistribuíveis, bibliotecas, runtimes e ferramentas indicadas no guia de instalação).</p>
+        <p><b>3.2.</b> O cliente deve baixar as dependências apenas de fontes oficiais indicadas pela equipe, mantê-las atualizadas e não remover, bloquear ou modificar seus arquivos.</p>
+        <p><b>3.3.</b> A não instalação, remoção, bloqueio por antivírus/políticas do sistema ou uso de versões incompatíveis das dependências pode impedir o funcionamento do cheat.</p>
+        <p><b>3.4.</b> Falhas decorrentes da falta de dependências ou de configuração incorreta são de responsabilidade do cliente e não geram direito a reembolso.</p>
+      </section>
+
+      <section class="clause" id="pt-4">
+        <h2><span class="num">04</span> Requisitos de hardware e desempenho</h2>
+        <p><b>4.1.</b> O produto foi desenvolvido para computadores com hardware compatível e atualizado.</p>
+        <p><b>4.2.</b> Em <b>PCs fracos ou antigos</b> — especialmente com <b>memória RAM inferior a DDR4</b> (como DDR3 ou geração anterior), processadores defasados ou placas de vídeo antigas — o <b>desempenho pode ser ruim</b>, com queda de FPS, travamentos, lentidão ou instabilidade.</p>
+        <p><b>4.3.</b> Não há garantia de desempenho mínimo, taxa de quadros ou funcionamento sem perda de performance em máquinas abaixo dos requisitos recomendados.</p>
+        <p><b>4.4.</b> O cliente deve verificar seus requisitos antes da compra. Desempenho ruim em PC fraco não é considerado defeito do produto e não gera reembolso.</p>
+      </section>
+
+      <section class="clause" id="pt-5">
+        <h2><span class="num">05</span> Compatibilidade com o Windows</h2>
+        <p><b>5.1.</b> A compatibilidade é prevista com versões originais e atualizadas do <b>Windows 10/11 64 bits</b>, conforme os requisitos informados pela equipe.</p>
+        <p><b>5.2.</b> O cheat <b>pode não abrir</b>, fechar sozinho ou funcionar parcialmente em <b>Windows modificados</b> — incluindo ISOs alteradas, builds customizadas, sistemas “lite”/debloat, tweaks de registro, patches de kernel ou modificações não oficiais.</p>
+        <p><b>5.3.</b> Não nos responsabilizamos por incompatibilidade causada por modificações no sistema operacional.</p>
+        <p><b>5.4.</b> Recomendamos utilizar Windows original atualizado. Problemas com Windows modificado não são considerados defeito do produto e não geram reembolso.</p>
+      </section>
+
+      <section class="clause" id="pt-6">
+        <h2><span class="num">06</span> Entrega, instalação e acesso</h2>
+        <p><b>6.1.</b> A entrega é digital e ocorre após a confirmação do pagamento, pelos meios oficiais da loja (painel, ticket ou instruções da equipe).</p>
+        <p><b>6.2.</b> Pode ser necessária a instalação e configuração do produto e das dependências. Quando aplicável, o suporte poderá orientar o processo, inclusive por acesso remoto devidamente autorizado pelo cliente.</p>
+        <p><b>6.3.</b> O cliente deve fornecer informações corretas de contato e acompanhar o ticket. Atrasos causados por dados incorretos ou falta de resposta do cliente não são de responsabilidade da loja.</p>
+        <p><b>6.4.</b> Nunca forneça senhas pessoais por mensagem privada. Ferramentas de acesso remoto devem ser utilizadas apenas sob orientação da equipe e com autorização do cliente.</p>
+      </section>
+
+      <section class="clause" id="pt-7">
+        <h2><span class="num">07</span> Licença e restrições de uso</h2>
+        <p><b>7.1.</b> A licença é pessoal, limitada, intransferível e revogável, válida enquanto o projeto e os serviços relacionados estiverem disponíveis.</p>
+        <p><b>7.2.</b> Quando o produto for anunciado como “vitalício” ou “lifetime”, isso significa acesso enquanto o projeto e os serviços relacionados permanecerem ativos — não constitui garantia de manutenção ou disponibilidade por prazo indeterminado caso o projeto seja encerrado.</p>
+        <p><b>7.3.</b> É proibido:</p>
+        <ul>
+          <li>revender, alugar, compartilhar ou redistribuir o produto;</li>
+          <li>compartilhar contas, arquivos, chaves ou credenciais de acesso;</li>
+          <li>burlar licenças, proteções ou sistemas antifraude;</li>
+          <li>realizar engenharia reversa para redistribuição ou comercialização;</li>
+          <li>utilizar o produto para atividades ilegais ou que violem estes Termos.</li>
+        </ul>
+        <p><b>7.4.</b> O descumprimento autoriza a suspensão ou o cancelamento do acesso, sem reembolso, sem prejuízo das medidas cabíveis.</p>
+      </section>
+
+      <section class="clause" id="pt-8">
+        <h2><span class="num">08</span> Atualizações, manutenção e suporte</h2>
+        <p><b>8.1.</b> Atualizações e suporte são fornecidos conforme a disponibilidade da equipe, sem garantia de periodicidade ou prazo específico.</p>
+        <p><b>8.2.</b> Períodos de manutenção, instabilidade, mudanças em jogos/plataformas ou necessidade de atualização não geram direito automático a reembolso.</p>
+        <p><b>8.3.</b> O suporte oficial é prestado exclusivamente pelos canais oficiais da NOT FOUND (NTFD), prioritariamente no servidor oficial do Discord.</p>
+      </section>
+
+      <section class="clause" id="pt-9">
+        <h2><span class="num">09</span> Política de reembolso e cancelamento</h2>
+        <div class="warn-box red"><b>Aviso importante:</b> por se tratar de produto digital de acesso imediato, o produto é, em regra, <b>não reembolsável</b> após a entrega e/ou acesso. A análise de reembolso só ocorre quando houver um <b>bom motivo</b>.</div>
+        <p><b>9.1.</b> Poderemos analisar o pedido de reembolso quando houver um bom motivo comprovado, como:</p>
+        <ul>
+          <li>cobrança duplicada;</li>
+          <li>pagamento aprovado sem entrega do produto após tentativa de suporte;</li>
+          <li>defeito técnico grave que o suporte não consiga resolver;</li>
+          <li>erro evidente da loja na entrega;</li>
+          <li>hipóteses garantidas pela legislação aplicável.</li>
+        </ul>
+        <p><b>9.2.</b> Não são considerados bons motivos para reembolso, entre outros:</p>
+        <ul>
+          <li>incompatibilidade do computador do cliente, incluindo PC fraco ou memória inferior a DDR4;</li>
+          <li>falta de instalação das dependências obrigatórias;</li>
+          <li>uso de Windows modificado;</li>
+          <li>desempenho abaixo do esperado;</li>
+          <li>desistência ou arrependimento após o acesso ao produto;</li>
+          <li>uso incorreto ou descumprimento destes Termos;</li>
+          <li>sanções ou banimentos aplicados por terceiros;</li>
+          <li>alterações em plataformas ou jogos após a compra.</li>
+        </ul>
+        <p><b>9.3.</b> Em qualquer caso, os direitos previstos em lei permanecem preservados.</p>
+        <p><b>9.4.</b> Solicitações devem ser feitas pelo canal oficial de suporte, com comprovante e dados da compra.</p>
+      </section>
+
+      <section class="clause" id="pt-10">
+        <h2><span class="num">10</span> Pagamento, comprovante e chargeback</h2>
+        <p><b>10.1.</b> O cliente deve guardar o comprovante de pagamento e apresentá-lo quando solicitado para validação da compra.</p>
+        <p><b>10.2.</b> A não apresentação de comprovante válido quando solicitado pode resultar em suspensão do acesso até a regularização.</p>
+        <p><b>10.3.</b> Fraudes, estornos indevidos (chargeback) ou contestação sem contato prévio com o suporte podem resultar em banimento permanente e bloqueio de licenças e serviços.</p>
+        <p><b>10.4.</b> A loja reserva-se o direito de suspender a entrega enquanto investiga pagamentos sinalizados como suspeitos.</p>
+      </section>
+
+      <section class="clause" id="pt-11">
+        <h2><span class="num">11</span> Segurança, verificação e proteção de dados (LGPD)</h2>
+        <p><b>11.1.</b> Para prevenção a fraudes e segurança, poderemos solicitar apenas informações estritamente necessárias para validar a compra, como comprovante de pagamento, dados de contato e, quando indispensável, documento de identificação.</p>
+        <p><b>11.2.</b> Não solicitamos senhas pessoais nem acesso à sua conta. Nunca envie esses dados.</p>
+        <p><b>11.3.</b> Os dados eventualmente fornecidos serão tratados exclusivamente para segurança, verificação de compra, atendimento e cumprimento de obrigações legais, conforme a LGPD, adotando medidas razoáveis de proteção e restringindo o acesso à equipe autorizada.</p>
+        <p><b>11.4.</b> O cliente pode solicitar a exclusão de dados desnecessários pelos canais oficiais, ressalvadas as obrigações legais de retenção.</p>
+      </section>
+
+      <section class="clause" id="pt-12">
+        <h2><span class="num">12</span> Antifraude, recusa e suspensão</h2>
+        <p><b>12.1.</b> Em caso de suspeita de fraude, dados inconsistentes, tentativa de burlar sistemas de segurança, compartilhamento irregular, chargeback indevido ou descumprimento destes Termos, a NOT FOUND (NTFD) poderá recusar a venda, suspender ou encerrar o acesso, sem prejuízo de outras medidas cabíveis.</p>
+        <p><b>12.2.</b> A suspensão preventiva pode ocorrer até que a situação seja devidamente esclarecida.</p>
+      </section>
+
+      <section class="clause" id="pt-13">
+        <h2><span class="num">13</span> Discord e canais oficiais</h2>
+        <p><b>13.1.</b> O cliente deve respeitar as regras do servidor oficial no Discord e as diretrizes da própria plataforma Discord.</p>
+        <p><b>13.2.</b> O descumprimento pode resultar em advertência, mute, suspensão ou remoção do servidor e/ou do acesso aos produtos, conforme a gravidade.</p>
+        <p><b>13.3.</b> Nenhum membro autorizado da equipe solicitará pagamentos ou informações por contatos não oficiais. Desconfie de mensagens privadas de terceiros se passando pela NOT FOUND/NTFD.</p>
+      </section>
+
+      <section class="clause" id="pt-14">
+        <h2><span class="num">14</span> Responsabilidade do cliente e limitações</h2>
+        <p><b>14.1.</b> O cliente é responsável pelo uso do produto e por suas próprias ações após a entrega/instalação, comprometendo-se a cumprir a legislação aplicável e os termos de terceiros.</p>
+        <p><b>14.2.</b> A NOT FOUND (NTFD) não se responsabiliza por consequências decorrentes de uso inadequado, contrário às orientações fornecidas, ou por sanções aplicadas por terceiros em razão das ações do cliente.</p>
+        <p><b>14.3.</b> O produto é fornecido “como está”, com os recursos descritos no momento da compra, sem garantia de ausência de falhas ou compatibilidade com todos os cenários possíveis.</p>
+      </section>
+
+      <section class="clause" id="pt-15">
+        <h2><span class="num">15</span> Capacidade legal</h2>
+        <p><b>15.1.</b> O cliente declara ter no mínimo 18 anos e capacidade civil plena para contratar.</p>
+        <p><b>15.2.</b> Menores de idade devem realizar a compra somente com autorização e supervisão de responsável legal, que assume a responsabilidade pela compra.</p>
+      </section>
+
+      <section class="clause" id="pt-16">
+        <h2><span class="num">16</span> Alterações destes termos</h2>
+        <p><b>16.1.</b> Estes Termos podem ser atualizados a qualquer momento para refletir mudanças no produto, na loja ou na legislação aplicável.</p>
+        <p><b>16.2.</b> A versão vigente estará sempre nesta página, com a data de atualização. O uso ou nova compra após a publicação implica concordância com a versão atualizada.</p>
+        <p><b>16.3.</b> As alterações não retroagem para prejudicar direitos adquiridos de forma contrária à lei.</p>
+      </section>
+
+      <section class="clause" id="pt-17">
+        <h2><span class="num">17</span> Legislação aplicável</h2>
+        <p><b>17.1.</b> Estes Termos são regidos pelas leis da República Federativa do Brasil.</p>
+        <p><b>17.2.</b> Eventuais conflitos serão analisados conforme a legislação aplicável, preservado o foro competente do consumidor quando assim exigir a lei.</p>
+      </section>
+
+      <section class="clause" id="pt-18">
+        <h2><span class="num">18</span> Contato e suporte</h2>
+        <p><b>18.1.</b> O atendimento ocorre exclusivamente pelos canais oficiais divulgados pela NOT FOUND (NTFD), prioritariamente pelo servidor oficial no Discord e pelos tickets de suporte.</p>
+        <p><b>18.2.</b> Ao abrir um ticket, descreva o problema com detalhes, envie prints/vídeos e o comprovante de compra quando solicitado.</p>
+      </section>
+
+      <div class="final">
+        <b>Importante</b>
+        <p>Ao concluir uma compra, você declara que leu, compreendeu e concordou com estes Termos de Serviço. Em caso de dúvida, entre em contato pelo suporte oficial <b>antes</b> de finalizar a compra.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- ============================ ENGLISH ============================ -->
+  <div class="lang-en">
+    <section class="hero">
+      <span class="eyebrow">Official document • Version 1.0</span>
+      <h1>Terms of Service</h1>
+      <p class="sub">Please read carefully before purchasing any <b>NOT FOUND (NTFD)</b> product. By completing a purchase, you confirm that you have read, understood, and agreed to all conditions below.</p>
+      <div class="meta">
+        <span class="chip">Store: <b>NOT FOUND (NTFD)</b></span>
+        <span class="chip">Last updated: <b>December 15, 2026</b></span>
+        <span class="chip">Products: <b>digital goods / usage licenses</b></span>
+      </div>
+    </section>
+
+    <section class="quick" aria-label="Important notices">
+      <div class="quick-card danger">
+        <h3>Non-refundable product</h3>
+        <p>As a rule, <b>there are no refunds</b> after delivery/access. Refunds are only reviewed when there is a <b>valid reason</b> (e.g., proven delivery failure, unresolvable defect, duplicate charge, or legal right).</p>
+        <a href="#en-9">See refund policy ↓</a>
+      </div>
+      <div class="quick-card">
+        <h3>Mandatory dependencies</h3>
+        <p>It is <b>mandatory to download and install all dependencies</b> required by the product, following the official instructions. Without them, the cheat may not work.</p>
+      </div>
+      <div class="quick-card">
+        <h3>Weak PC / below DDR4</h3>
+        <p>On weak or outdated computers, especially with memory <b>below DDR4</b> (such as DDR3 or older), <b>performance may be poor</b>.</p>
+      </div>
+      <div class="quick-card">
+        <h3>Modified Windows</h3>
+        <p>The cheat <b>may not open</b> or may malfunction on <b>modified Windows</b>, custom ISOs, or altered builds.</p>
+      </div>
+    </section>
+
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Table of contents</h2>
+      <div class="toc-grid">
+        <a href="#en-1"><span>01</span> Acceptance of terms</a>
+        <a href="#en-2"><span>02</span> About the store and product</a>
+        <a href="#en-3"><span>03</span> Mandatory dependencies</a>
+        <a href="#en-4"><span>04</span> Hardware requirements and performance</a>
+        <a href="#en-5"><span>05</span> Windows compatibility</a>
+        <a href="#en-6"><span>06</span> Delivery, installation and access</a>
+        <a href="#en-7"><span>07</span> License and usage restrictions</a>
+        <a href="#en-8"><span>08</span> Updates, maintenance and support</a>
+        <a href="#en-9"><span>09</span> Refund and cancellation policy</a>
+        <a href="#en-10"><span>10</span> Payment, receipt and chargeback</a>
+        <a href="#en-11"><span>11</span> Security, verification and data (LGPD)</a>
+        <a href="#en-12"><span>12</span> Anti-fraud, refusal and suspension</a>
+        <a href="#en-13"><span>13</span> Discord and official channels</a>
+        <a href="#en-14"><span>14</span> Customer responsibility</a>
+        <a href="#en-15"><span>15</span> Legal capacity</a>
+        <a href="#en-16"><span>16</span> Changes to these terms</a>
+        <a href="#en-17"><span>17</span> Governing law</a>
+        <a href="#en-18"><span>18</span> Contact and support</a>
+      </div>
+    </nav>
+
+    <article class="content">
+      <section class="clause" id="en-1">
+        <h2><span class="num">01</span> Acceptance of terms</h2>
+        <p><b>1.1.</b> Purchasing, accessing, or using any NOT FOUND (NTFD) product implies full acceptance of these Terms of Service.</p>
+        <p><b>1.2.</b> If you do not agree with any condition, do not complete the purchase and do not use the product.</p>
+        <p><b>1.3.</b> These Terms apply to the store, the official Discord server, and the official support channels of NOT FOUND (NTFD).</p>
+      </section>
+
+      <section class="clause" id="en-2">
+        <h2><span class="num">02</span> About the store and product</h2>
+        <p><b>2.1.</b> NOT FOUND (NTFD) provides digital products and software usage licenses (including the NTFD cheat/loader), delivered digitally.</p>
+        <p><b>2.2.</b> The product is licensed for personal use; no ownership of source code, brand, or any rights beyond the usage license set forth herein is transferred.</p>
+        <p><b>2.3.</b> Descriptions, images, and features may be updated to reflect improvements, fixes, and changes to the product.</p>
+        <p><b>2.4.</b> NOT FOUND (NTFD) is not affiliated with, associated with, or endorsed by Rockstar Games, Take-Two Interactive, Cfx.re/FiveM, Discord, or Microsoft.</p>
+      </section>
+
+      <section class="clause" id="en-3">
+        <h2><span class="num">03</span> Mandatory dependencies</h2>
+        <p><b>3.1.</b> <b>It is mandatory to download and install all dependencies required by the product</b>, following the official instructions provided by our team (including redistributables, libraries, runtimes, and tools listed in the installation guide).</p>
+        <p><b>3.2.</b> The customer must download dependencies only from official sources indicated by our team, keep them updated, and not remove, block, or modify their files.</p>
+        <p><b>3.3.</b> Failure to install dependencies, or removing/blocking them via antivirus or system policies, or using incompatible versions may prevent the cheat from working.</p>
+        <p><b>3.4.</b> Failures caused by missing dependencies or incorrect configuration are the customer's responsibility and do not entitle a refund.</p>
+      </section>
+
+      <section class="clause" id="en-4">
+        <h2><span class="num">04</span> Hardware requirements and performance</h2>
+        <p><b>4.1.</b> The product is designed for computers with compatible, up-to-date hardware.</p>
+        <p><b>4.2.</b> On <b>weak or outdated PCs</b> — especially with <b>RAM below DDR4</b> (such as DDR3 or older), outdated processors, or old graphics cards — <b>performance may be poor</b>, with FPS drops, freezes, slowness, or instability.</p>
+        <p><b>4.3.</b> There is no guarantee of minimum performance, frame rate, or lag-free operation on machines below the recommended requirements.</p>
+        <p><b>4.4.</b> The customer must check their requirements before purchasing. Poor performance on a weak PC is not considered a product defect and does not entitle a refund.</p>
+      </section>
+
+      <section class="clause" id="en-5">
+        <h2><span class="num">05</span> Windows compatibility</h2>
+        <p><b>5.1.</b> Compatibility is intended for original, updated versions of <b>Windows 10/11 64-bit</b>, according to the requirements provided by our team.</p>
+        <p><b>5.2.</b> The cheat <b>may not open</b>, may close by itself, or may work partially on <b>modified Windows</b> — including altered ISOs, custom builds, “lite”/debloated systems, registry tweaks, kernel patches, or unofficial modifications.</p>
+        <p><b>5.3.</b> We are not responsible for incompatibility caused by operating system modifications.</p>
+        <p><b>5.4.</b> We recommend original, updated Windows. Issues with modified Windows are not considered a product defect and do not entitle a refund.</p>
+      </section>
+
+      <section class="clause" id="en-6">
+        <h2><span class="num">06</span> Delivery, installation and access</h2>
+        <p><b>6.1.</b> Delivery is digital and takes place after payment confirmation, through the store's official channels (panel, ticket, or team instructions).</p>
+        <p><b>6.2.</b> Installation and configuration of the product and dependencies may be required. When applicable, support may guide the process, including via remote access duly authorized by the customer.</p>
+        <p><b>6.3.</b> The customer must provide accurate contact information and follow the ticket. Delays caused by incorrect information or failure to respond are not the store's responsibility.</p>
+        <p><b>6.4.</b> Never share personal passwords via private message. Remote access tools must be used only under team guidance and with the customer's authorization.</p>
+      </section>
+
+      <section class="clause" id="en-7">
+        <h2><span class="num">07</span> License and usage restrictions</h2>
+        <p><b>7.1.</b> The license is personal, limited, non-transferable, and revocable, valid while the project and related services remain available.</p>
+        <p><b>7.2.</b> When a product is advertised as “lifetime”, this means access while the project and related services remain active — it is not a guarantee of maintenance or availability for an indefinite period if the project is discontinued.</p>
+        <p><b>7.3.</b> The following is prohibited:</p>
+        <ul>
+          <li>reselling, renting, sharing, or redistributing the product;</li>
+          <li>sharing accounts, files, keys, or access credentials;</li>
+          <li>bypassing licenses, protections, or anti-fraud systems;</li>
+          <li>reverse engineering for redistribution or commercialization;</li>
+          <li>using the product for illegal activities or in violation of these Terms.</li>
+        </ul>
+        <p><b>7.4.</b> Violation authorizes suspension or termination of access, without refund, without prejudice to other applicable measures.</p>
+      </section>
+
+      <section class="clause" id="en-8">
+        <h2><span class="num">08</span> Updates, maintenance and support</h2>
+        <p><b>8.1.</b> Updates and support are provided according to team availability, with no guarantee of specific frequency or deadlines.</p>
+        <p><b>8.2.</b> Maintenance periods, instability, changes to games/platforms, or the need for an update do not automatically entitle a refund.</p>
+        <p><b>8.3.</b> Official support is provided exclusively through the official channels of NOT FOUND (NTFD), primarily on the official Discord server.</p>
+      </section>
+
+      <section class="clause" id="en-9">
+        <h2><span class="num">09</span> Refund and cancellation policy</h2>
+        <div class="warn-box red"><b>Important notice:</b> because this is a digital product with immediate access, the product is, as a rule, <b>non-refundable</b> after delivery and/or access. Refund requests are only reviewed when there is a <b>valid reason</b>.</div>
+        <p><b>9.1.</b> We may review a refund request when there is a proven valid reason, such as:</p>
+        <ul>
+          <li>duplicate charge;</li>
+          <li>approved payment without product delivery after a support attempt;</li>
+          <li>severe technical defect that support cannot resolve;</li>
+          <li>clear store error in delivery;</li>
+          <li>cases guaranteed by applicable law.</li>
+        </ul>
+        <p><b>9.2.</b> The following are not considered valid reasons for a refund, among others:</p>
+        <ul>
+          <li>customer computer incompatibility, including weak PC or memory below DDR4;</li>
+          <li>failure to install mandatory dependencies;</li>
+          <li>use of modified Windows;</li>
+          <li>performance below expectations;</li>
+          <li>change of mind or regret after accessing the product;</li>
+          <li>misuse or violation of these Terms;</li>
+          <li>sanctions or bans imposed by third parties;</li>
+          <li>changes to platforms or games after purchase.</li>
+        </ul>
+        <p><b>9.3.</b> In any case, rights provided by law remain preserved.</p>
+        <p><b>9.4.</b> Requests must be submitted through the official support channel, with proof of purchase and purchase details.</p>
+      </section>
+
+      <section class="clause" id="en-10">
+        <h2><span class="num">10</span> Payment, receipt and chargeback</h2>
+        <p><b>10.1.</b> The customer must keep the payment receipt and present it when requested for purchase validation.</p>
+        <p><b>10.2.</b> Failure to provide a valid receipt when requested may result in access suspension until resolved.</p>
+        <p><b>10.3.</b> Fraud, improper chargebacks, or disputes without prior contact with support may result in permanent ban and blocking of licenses and services.</p>
+        <p><b>10.4.</b> The store reserves the right to suspend delivery while investigating payments flagged as suspicious.</p>
+      </section>
+
+      <section class="clause" id="en-11">
+        <h2><span class="num">11</span> Security, verification and data protection (LGPD)</h2>
+        <p><b>11.1.</b> For fraud prevention and security, we may request only information strictly necessary to validate the purchase, such as payment receipt, contact details, and, when essential, an identification document.</p>
+        <p><b>11.2.</b> We never request personal passwords or account access. Never send such data.</p>
+        <p><b>11.3.</b> Any information provided will be processed exclusively for security, purchase verification, support, and compliance with legal obligations, in accordance with the LGPD (Brazilian General Data Protection Law), adopting reasonable protection measures and restricting access to authorized staff.</p>
+        <p><b>11.4.</b> The customer may request deletion of unnecessary data through official channels, subject to legal retention obligations.</p>
+      </section>
+
+      <section class="clause" id="en-12">
+        <h2><span class="num">12</span> Anti-fraud, refusal and suspension</h2>
+        <p><b>12.1.</b> In case of suspected fraud, inconsistent information, attempts to bypass security systems, improper sharing, improper chargeback, or violation of these Terms, NOT FOUND (NTFD) may refuse the sale, suspend, or terminate access, without prejudice to other applicable measures.</p>
+        <p><b>12.2.</b> Preventive suspension may occur until the situation is properly clarified.</p>
+      </section>
+
+      <section class="clause" id="en-13">
+        <h2><span class="num">13</span> Discord and official channels</h2>
+        <p><b>13.1.</b> The customer must respect the rules of the official Discord server and Discord's own guidelines.</p>
+        <p><b>13.2.</b> Violation may result in warning, mute, suspension, or removal from the server and/or product access, depending on severity.</p>
+        <p><b>13.3.</b> No authorized team member will request payments or information through unofficial contacts. Be cautious of private messages from third parties impersonating NOT FOUND/NTFD.</p>
+      </section>
+
+      <section class="clause" id="en-14">
+        <h2><span class="num">14</span> Customer responsibility and limitations</h2>
+        <p><b>14.1.</b> The customer is responsible for using the product and for their own actions after delivery/installation, agreeing to comply with applicable law and third-party terms.</p>
+        <p><b>14.2.</b> NOT FOUND (NTFD) is not responsible for consequences arising from improper use, use contrary to the instructions provided, or sanctions imposed by third parties due to the customer's actions.</p>
+        <p><b>14.3.</b> The product is provided “as is”, with the features described at the time of purchase, without warranty of being error-free or compatible with every possible scenario.</p>
+      </section>
+
+      <section class="clause" id="en-15">
+        <h2><span class="num">15</span> Legal capacity</h2>
+        <p><b>15.1.</b> The customer represents that they are at least 18 years old and have full legal capacity to contract.</p>
+        <p><b>15.2.</b> Minors must purchase only with authorization and supervision of a legal guardian, who assumes responsibility for the purchase.</p>
+      </section>
+
+      <section class="clause" id="en-16">
+        <h2><span class="num">16</span> Changes to these terms</h2>
+        <p><b>16.1.</b> These Terms may be updated at any time to reflect changes to the product, the store, or applicable law.</p>
+        <p><b>16.2.</b> The current version will always be available on this page with the update date. Use or new purchases after publication imply agreement with the updated version.</p>
+        <p><b>16.3.</b> Changes will not retroactively impair rights acquired contrary to law.</p>
+      </section>
+
+      <section class="clause" id="en-17">
+        <h2><span class="num">17</span> Governing law</h2>
+        <p><b>17.1.</b> These Terms are governed by the laws of the Federative Republic of Brazil.</p>
+        <p><b>17.2.</b> Any disputes will be analyzed under applicable law, preserving the consumer's competent jurisdiction where required by law.</p>
+      </section>
+
+      <section class="clause" id="en-18">
+        <h2><span class="num">18</span> Contact and support</h2>
+        <p><b>18.1.</b> Support is provided exclusively through the official channels published by NOT FOUND (NTFD), primarily the official Discord server and support tickets.</p>
+        <p><b>18.2.</b> When opening a ticket, describe the issue in detail, attach screenshots/videos, and provide proof of purchase when requested.</p>
+      </section>
+
+      <div class="final">
+        <b>Important</b>
+        <p>By completing a purchase, you confirm that you have read, understood, and agreed to these Terms of Service. If you have any questions, contact official support <b>before</b> completing your purchase.</p>
+      </div>
+    </article>
+  </div>
+
+</main>
+
+<footer>
+  <div><b>NOT FOUND / NTFD</b> — Termos de Serviço • v1.0</div>
+  <div>Última atualização: 15/12/2026 • <a href="#top">Voltar ao topo ↑</a></div>
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.lang-btn');
+    function setLang(lang) {
+      var isEn = lang === 'en';
+      document.documentElement.setAttribute('data-lang', isEn ? 'en' : 'pt');
+      document.documentElement.setAttribute('lang', isEn ? 'en' : 'pt-BR');
+      document.title = isEn ? 'Terms of Service — NOT FOUND / NTFD' : 'Termos de Serviço — NOT FOUND / NTFD';
+      buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+      try { localStorage.setItem('ntfd-lang', lang); } catch (e) {}
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem('ntfd-lang'); } catch (e) {}
+    if (saved === 'en') setLang('en');
+  })();
+</script>
+</body>
+</html>
